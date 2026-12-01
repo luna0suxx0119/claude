@@ -4,3 +4,5 @@ out/*_stills/
 out/**/*.m4a
 out/*.m4a
 out/*.mp4
+out/**/*.wav
+out/final/*.mp4
