@@ -58,6 +58,7 @@ const P={
  headset:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
  monitor:'<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
  tablet:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/>',
+ checkcircle:'<circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>',
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -67,26 +68,27 @@ const P={
  sparkle:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
 };
 function icon(n,size=48,color='#fff',sw=2){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`}
-function tile(n,bg,size=148,isz){isz=isz||Math.round(size*.47);return `<div class="tile" style="width:${size}px;height:${size}px;background:${bg};border-radius:${Math.round(size*.23)}px">${icon(n,isz,'#fff',2.3)}</div>`}
+function tile(n,bg,size=148,isz){isz=isz||Math.round(size*.45);return `<div class="tile" style="width:${size}px;height:${size}px;background:${bg};border-radius:${Math.round(size*.23)}px">${icon(n,isz,'#fff',2.3)}</div>`}
 
 /* ---------- 인물·사물 일러스트 ---------- */
-function person({w=120,skin='#F4C3A1',hair='#2A2D34',body='#1E78BF',kind='normal'}={}){
-  const h=w*140/120;
+function person({w=116,skin='#F6CDB0',hair='#2A2D34',body='#1E78BF',kind='normal'}={}){
+  // v2 인물: 큰 머리 + 둥근 몸통 (가로:세로 = 120:168)
+  const h=w*168/120;
   if(kind==='hood'){
-    return `<svg width="${w}" height="${h}" viewBox="0 0 120 140"><path d="M12 140C12 98 34 80 60 80s48 18 48 60z" fill="#2C3440"/>
-    <path d="M26 58C26 30 42 12 60 12s34 18 34 46c0 10-4 20-10 26H36c-6-6-10-16-10-26z" fill="#2C3440"/>
-    <circle cx="60" cy="54" r="24" fill="${skin}"/><path d="M36 54c0-18 10-30 24-30s24 12 24 30c-6-8-14-12-24-12s-18 4-24 12z" fill="#2C3440"/>
-    <rect x="40" y="50" width="40" height="11" rx="5.5" fill="#15191F"/></svg>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 120 168"><path d="M2 168C2 126 28 100 60 100s58 26 58 68z" fill="#2E3440"/>
+    <path d="M18 62C18 30 36 12 60 12s42 18 42 50c0 16-6 30-16 38H34C24 92 18 78 18 62z" fill="#2E3440"/>
+    <circle cx="60" cy="60" r="30" fill="${skin}"/><path d="M30 58c0-20 13-32 30-32s30 12 30 32c-8-9-18-13-30-13s-22 4-30 13z" fill="#2E3440"/>
+    <rect x="34" y="54" width="52" height="14" rx="7" fill="#14181E"/></svg>`;
   }
-  return `<svg width="${w}" height="${h}" viewBox="0 0 120 140"><path d="M14 140c0-40 20-58 46-58s46 18 46 58z" fill="${body}"/>
-  <circle cx="60" cy="48" r="28" fill="${skin}"/><path d="M32 47c0-19 12-31 28-31s28 12 28 29c-8-6-17-10-28-10-11 0-20 4-28 12z" fill="${hair}"/></svg>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 120 168"><path d="M2 168C2 126 28 100 60 100s58 26 58 68z" fill="${body}"/>
+  <circle cx="60" cy="56" r="37" fill="${skin}"/><path d="M23 52C23 31 40 19 60 19s37 12 37 33c-9-8-21-12-37-12s-28 4-37 12z" fill="${hair}"/></svg>`;
 }
 function phoneSVG({w=250,mode='apps',stroke='#0B2D4B',danger=false}={}){
   const h=w*2.05, sw=w*0.048, r=w*0.17;
   let inner='';
   if(mode==='apps'){
-    const cols=['#A8CBEA','#BFD7EE','#84B4E0'];let g='';
-    for(let r_=0;r_<4;r_++)for(let c=0;c<3;c++){const x=w*0.2+c*w*0.24,y=h*0.15+r_*w*0.24;g+=`<rect x="${x}" y="${y}" width="${w*0.18}" height="${w*0.18}" rx="${w*0.045}" fill="${cols[c]}"/>`}
+    const cols=['#A3C8EA','#BCD6EE','#86B6E1'];let g='';
+    for(let r_=0;r_<4;r_++)for(let c=0;c<3;c++){const x=w*0.135+c*w*0.265,y=h*0.16+r_*w*0.265;g+=`<rect x="${x}" y="${y}" width="${w*0.2}" height="${w*0.2}" rx="${w*0.05}" fill="${cols[c]}"/>`}
     inner=g;
   } else if(mode==='check'){
     inner=`<circle cx="${w/2}" cy="${h*0.42}" r="${w*0.2}" fill="${danger?'#E0484E':'#106FB1'}"/>`+

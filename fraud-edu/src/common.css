@@ -23,14 +23,14 @@ body{font-family:'Pretendard',sans-serif;color:var(--text);-webkit-font-smoothin
 .bg .c2{position:absolute;right:-260px;bottom:-330px;width:940px;height:940px;border-radius:50%;background:var(--circle);opacity:.8}
 
 /* 고정 UI */
-#logo{position:absolute;right:62px;top:38px;width:128px;z-index:50}
-#badge{position:absolute;left:72px;top:50px;display:flex;align-items:center;gap:22px;z-index:50}
-#badge .pill{background:var(--navy);color:#fff;font-weight:700;font-size:30px;height:56px;line-height:56px;padding:0 28px;border-radius:28px}
-#badge .sec{color:#56697A;font-weight:600;font-size:30px}
+#logo{position:absolute;right:66px;top:40px;width:118px;z-index:50}
+#badge{position:absolute;left:72px;top:52px;display:flex;align-items:center;gap:20px;z-index:50}
+#badge .pill{background:var(--navy);color:#fff;font-weight:700;font-size:28px;height:52px;line-height:52px;padding:0 24px;border-radius:26px}
+#badge .sec{color:#5B6E80;font-weight:500;font-size:28px}
 
 /* 자막 */
 #sub{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);max-width:1680px;white-space:nowrap;
-  background:rgba(255,255,255,.97);border-radius:20px;padding:22px 46px;font-size:44px;font-weight:600;line-height:1.3;color:var(--text);
+  background:rgba(255,255,255,.97);border-radius:18px;padding:18px 44px;font-size:44px;font-weight:600;line-height:1.3;color:var(--text);
   box-shadow:0 10px 28px rgba(9,62,102,.10),0 1px 3px rgba(9,62,102,.08);z-index:60;letter-spacing:-0.015em}
 #sub b{color:var(--blue);font-weight:800}
 #sub i{font-style:normal;color:var(--red);font-weight:800}
@@ -63,3 +63,7 @@ body{font-family:'Pretendard',sans-serif;color:var(--text);-webkit-font-smoothin
 .imp .ribbon{position:absolute;left:36px;top:-30px;display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:800;font-size:30px;height:58px;padding:0 26px 0 18px;border-radius:29px;box-shadow:0 6px 16px rgba(224,72,78,.3)}
 /* 법 조항 출처 줄 (작게) */
 .src{font-size:25px;font-weight:600;color:#6B7D8C;display:flex;align-items:center;gap:10px}
+
+/* v2 배치를 그대로 두고 장면 내용만 살짝 확대 (모바일) */
+.zoom{position:absolute;inset:0;transform:scale(var(--z,1.08));transform-origin:960px 450px}
+.box-abs{position:absolute}
