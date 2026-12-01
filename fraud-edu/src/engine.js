@@ -119,12 +119,13 @@ function shieldSVG(w=230){const h=w*1.12;return `<svg width="${w}" height="${h}"
 let scenes=[],anims=[],SUBS=[],BADGE=[],subEl,badgeEl,lastSub=-2,lastBadge=-2;
 function init(){
   scenes=[...document.querySelectorAll('.scene')];
-  anims=[...document.querySelectorAll('[data-in],[data-pulse],[data-path],[data-count],[data-out]')].map(el=>{
+  anims=[...document.querySelectorAll('[data-in],[data-pulse],[data-path],[data-count],[data-out],[data-kf]')].map(el=>{
     const d=el.dataset;
     return {el,tin:d.in!==undefined?+d.in:null,a:d.a||'up',d:+(d.d||(d.a==='draw'?0.8:d.a==='pop'?0.55:0.5)),
       out:d.out!==undefined?+d.out:null,
       pulse:d.pulse?d.pulse.split(',').map(Number):[],
       path:d.path?d.path.split(';').map(s=>s.split(',').map(Number)):null,
+      kf:d.kf?d.kf.split(';').map(s=>s.split(',').map(Number)):null,
       count:d.count?d.count.split(',').map(Number):null};
   });
   subEl=document.getElementById('sub'); badgeEl=document.getElementById('badge');
@@ -159,6 +160,9 @@ function seek(t){
     if(A.path){const K=A.path;let x=K[0][1],y=K[0][2];
       for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){const q=E.inOut((t-K[i][0])/(K[i+1][0]-K[i][0]));x=K[i][1]+(K[i+1][1]-K[i][1])*q;y=K[i][2]+(K[i+1][2]-K[i][2])*q}else if(t>K[i+1][0]){x=K[i+1][1];y=K[i+1][2]}}
       tx+=x;ty+=y;}
+    if(A.kf){const K=A.kf;let x=K[0][1],y=K[0][2],k=K[0][3];
+      for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){const q=E.inOut((t-K[i][0])/(K[i+1][0]-K[i][0]));x=K[i][1]+(K[i+1][1]-K[i][1])*q;y=K[i][2]+(K[i+1][2]-K[i][2])*q;k=K[i][3]+(K[i+1][3]-K[i][3])*q}else if(t>K[i+1][0]){x=K[i+1][1];y=K[i+1][2];k=K[i+1][3]}}
+      tx+=x;ty+=y;sx*=k;sy*=k;}
     if(A.count){const [t0,t1,f,to]=A.count;el.textContent=Math.round(f+(to-f)*E.out(clamp((t-t0)/(t1-t0)))).toLocaleString('ko-KR')}
     el.style.opacity=op;
     el.style.translate=(tx||ty)?`${tx}px ${ty}px`:'';

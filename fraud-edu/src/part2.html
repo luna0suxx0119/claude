@@ -131,8 +131,11 @@ const ACT=(cx,t,ic,bg,txt)=>B(cx-280,128,`<div style="display:flex;flex-directio
   <div style="position:relative;width:176px;height:176px">${tile(ic,bg,176)}<div class="B" style="right:-22px;top:-20px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(9,62,102,.18);display:flex;align-items:center;justify-content:center" data-in="${t+0.5}" data-a="pop">${icon('checkcircle',56,'#1268B0',2.4)}</div></div>
   <div style="font-size:52px;font-weight:800;color:#0B2D4B;white-space:nowrap">${txt}</div></div>`,`data-in="${t}" data-a="pop"`);
 H+=`<section class="scene" data-s="10.0" data-e="20.8"><div class="zoom">
-${C(960,470,`<span class="src" style="font-size:32px;height:72px;padding:0 34px;border-radius:36px;color:#4E6274">${icon('doc',32,'#8A99A6',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="10.4" data-a="up" data-out="14.5"')}
-${C(960,180,`<span class="src" style="font-size:24px;height:52px">${icon('doc',24,'#8A99A6',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="14.7" data-a="down"')}
+${C(960,470,`<div class="card" style="width:1300px;height:480px;border-radius:36px;display:flex;align-items:center;justify-content:center;gap:64px">${tile('scale','#0B3A63',260)}
+  <div style="white-space:nowrap"><div style="font-size:46px;font-weight:700;color:#3E5A73">「전기통신사업법」</div>
+  <div style="font-size:124px;font-weight:800;color:#0B3A63;letter-spacing:-0.02em;line-height:1.15">제32조의4</div>
+  <div style="font-size:34px;font-weight:600;color:#6A7C8C">(이동통신단말장치 부정이용 방지 등)</div></div></div>`,'data-in="10.4" data-a="pop" data-kf="10.4,0,0,1;14.6,0,0,1;15.2,0,-290,0.3" data-out="14.95"')}
+${C(960,180,`<span class="src" style="font-size:24px;height:52px">${icon('doc',24,'#8A99A6',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="14.95" data-a="fade" data-d="0.35"')}
 ${C(960,520,`<div class="card" style="position:relative;width:1180px;height:566px;border-radius:32px">
   <div class="B" style="left:0;width:1180px;top:40px;text-align:center"><span class="fp" style="background:#0B3A63;height:58px;font-size:30px;box-shadow:none">개통 시</span></div>
   ${ACT(295,15.5,'idcard','#0B3A63','명의자 본인확인')}
@@ -213,8 +216,8 @@ const PR=(x,t,ic,l1,l2)=>CD(x,262,660,350,`
  <div class="B" style="left:0;width:660px;top:244px;text-align:center;font-size:56px;font-weight:800;color:#0B2D4B;white-space:nowrap">${l2}</div>`,`data-in="${t}" data-a="pop"`,'border:3px solid #F2C6C9');
 const LAWS=(fs,h,ic)=>[['89.2','「전기통신사업법」 제50조(금지행위)'],['91.0','방송미디어통신위원회 가이드라인'],['93.9','동법 제30조']].map(([t,x])=>`<span class="src" style="font-size:${fs}px;height:${h}px" data-in="${t}">${icon('doc',ic,'#8A99A6',2)}${x}</span>`);
 H+=`<section class="scene" data-s="88.8" data-e="105.2"><div class="zoom">
-${C(960,448,`<div style="display:flex;gap:14px">${LAWS(29,64,28).join('')}</div>`,'data-out="94.6"')}
-${C(960,180,`<div style="display:flex;gap:12px">${LAWS(23,50,22).map(x=>x.replace(/ data-in="[0-9.]+"/,'')).join('')}</div>`,'data-in="94.8" data-a="down"')}
+${C(960,450,`<div style="display:flex;gap:34px">${[['89.2','scale','#0B3A63','「전기통신사업법」','제50조(금지행위)'],['91.0','building','#1268B0','방송미디어통신위원회','가이드라인'],['93.9','scale','#50A8E0','동법','제30조']].map(([t,ic,bg,a,b])=>`<div class="card" style="width:470px;height:330px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px" data-in="${t}" data-a="pop">${tile(ic,bg,140)}<div style="text-align:center;white-space:nowrap"><div style="font-size:30px;font-weight:700;color:#3E5A73">${a}</div><div style="font-size:46px;font-weight:800;color:#0B3A63;margin-top:4px">${b}</div></div></div>`).join('')}</div>`,'data-kf="89.2,0,0,1;94.5,0,0,1;95.1,0,-270,0.42" data-out="94.85"')}
+${C(960,180,`<div style="display:flex;gap:12px">${LAWS(23,50,22).map(x=>x.replace(/ data-in="[0-9.]+"/,'')).join('')}</div>`,'data-in="94.85" data-a="fade" data-d="0.35"')}
 ${PR(270,95.3,'doc','실제 가입 의사를 제대로 확인하지 않고','계약 체결')}
 ${PR(990,100.1,'swap','통신 서비스를','타인에게 제공·대여')}
 ${C(960,728,`<span class="fp" style="background:#E0484E;height:84px;font-size:44px;padding:0 54px;border-radius:42px;box-shadow:0 12px 28px rgba(224,72,78,.32)">${icon('ban',44,'#fff',2.6)}엄격히 금지</span>`,'data-in="103.0" data-a="pop" data-pulse="103.8"')}
