@@ -107,7 +107,7 @@ H+=`<section class="scene" data-s="0" data-e="2.7">
  <path d="M-40 420 C360 330 760 210 1220 120 S1820 -20 1980 -40 V-60 H-40Z" fill="rgba(255,255,255,.35)"/>
  <path d="M-40 760 C420 640 880 470 1340 380 S1820 250 1980 230 V-40 H1500 C1100 160 600 330 -40 520Z" fill="rgba(255,255,255,.16)"/>
  <path d="M-40 1120 C480 980 980 760 1440 640 S1860 520 1980 500 V1120Z" fill="rgba(16,111,177,.08)"/></svg></div>
-<div class="zoom" style="--z:1.04;transform-origin:960px 540px">
+<div class="zoom" data-fit="0" style="--z:1.04;transform-origin:960px 540px">
 ${C(960,436,`<div style="font-size:88px;font-weight:800;color:#0B3A63;letter-spacing:-0.025em;white-space:nowrap">Ⅱ. 개통 기본 원칙</div>`,'data-in="0.1"')}
 ${C(960,530,`<div style="width:120px;height:6px;border-radius:3px;background:#1268B0"></div>`,'data-in="0.5" data-a="growx" data-d="0.6"')}
 ${C(960,630,`<div style="display:flex;gap:16px"><span class="pchip" data-in="0.7">Ⅰ. 도입</span><span class="pchip on" data-in="0.85">Ⅱ. 개통 기본 원칙</span><span class="pchip" data-in="1.0">Ⅲ. 개통 방식별 행동 수칙</span><span class="pchip" data-in="1.15">Ⅳ. 제재 및 정리</span></div>`)}
@@ -127,18 +127,17 @@ ${PC(990,5.5,'원칙 2','chat','#1268B0','가입의사·사용용도 확인',8.0
 </div></section>`;
 
 /* S2 법 조항(작게) → 해야 할 행동(크게) */
+const ACT=(cx,t,ic,bg,txt)=>B(cx-280,128,`<div style="display:flex;flex-direction:column;align-items:center;gap:26px;width:560px">
+  <div style="position:relative;width:176px;height:176px">${tile(ic,bg,176)}<div class="B" style="right:-22px;top:-20px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(9,62,102,.18);display:flex;align-items:center;justify-content:center" data-in="${t+0.5}" data-a="pop">${icon('checkcircle',56,'#1268B0',2.4)}</div></div>
+  <div style="font-size:52px;font-weight:800;color:#0B2D4B;white-space:nowrap">${txt}</div></div>`,`data-in="${t}" data-a="pop"`);
 H+=`<section class="scene" data-s="10.0" data-e="20.8"><div class="zoom">
-${C(960,440,`<div class="card" style="width:640px;border-radius:28px;overflow:hidden">
-  <div style="height:78px;background:#0B3A63;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:30px;font-weight:700">${icon('doc',30,'#fff',2)}「전기통신사업법」</div>
-  <div style="padding:42px 0 46px;text-align:center"><div style="font-size:76px;font-weight:800;color:#0B3A63;letter-spacing:-0.02em">제32조의4</div>
-  <div style="font-size:27px;font-weight:600;color:#6A7C8C;margin-top:10px">(이동통신단말장치 부정이용 방지 등)</div></div></div>`,'data-in="10.4" data-a="pop" data-out="14.6"')}
-${C(960,188,`<span class="src">${icon('doc',26,'#7C8C9A',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="14.8" data-a="down"')}
-${C(960,505,`<div class="card" style="width:1060px;height:400px;border-radius:30px;display:flex;flex-direction:column;align-items:center;padding-top:44px;position:relative">
-  <span class="fp" style="background:#0B3A63;height:58px;font-size:30px">개통 시</span>
-  <div style="display:flex;flex-direction:column;gap:30px;margin-top:38px">
-   <div style="display:flex;align-items:center;gap:28px;font-size:56px;font-weight:800;color:#0B2D4B" data-in="15.5">${CK(16.0)}명의자 본인확인</div>
-   <div style="display:flex;align-items:center;gap:28px;font-size:56px;font-weight:800;color:#0B2D4B" data-in="17.3">${CK(17.8)}실제 가입 의사 확인</div></div>
-  <div class="B" style="left:0;width:1060px;bottom:-31px;text-align:center" data-in="18.7" data-a="pop" data-pulse="19.5"><span class="fp" style="background:#1268B0;font-size:32px;height:64px;padding:0 38px">${icon('checkcircle',34,'#fff',2.4)}철저히 진행</span></div></div>`,'data-in="15.1" data-a="pop"')}
+${C(960,470,`<span class="src" style="font-size:32px;height:72px;padding:0 34px;border-radius:36px;color:#4E6274">${icon('doc',32,'#8A99A6',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="10.4" data-a="up" data-out="14.5"')}
+${C(960,180,`<span class="src" style="font-size:24px;height:52px">${icon('doc',24,'#8A99A6',2)}「전기통신사업법」 제32조의4(이동통신단말장치 부정이용 방지 등)</span>`,'data-in="14.7" data-a="down"')}
+${C(960,520,`<div class="card" style="position:relative;width:1180px;height:566px;border-radius:32px">
+  <div class="B" style="left:0;width:1180px;top:40px;text-align:center"><span class="fp" style="background:#0B3A63;height:58px;font-size:30px;box-shadow:none">개통 시</span></div>
+  ${ACT(295,15.5,'idcard','#0B3A63','명의자 본인확인')}
+  ${ACT(885,17.3,'chat','#1268B0','실제 가입 의사 확인')}
+  <div class="B" style="left:0;width:1180px;top:452px;text-align:center" data-in="18.7" data-a="pop" data-pulse="19.5"><span class="fp" style="background:#1268B0;height:74px;font-size:38px;padding:0 46px;border-radius:37px">${icon('checkcircle',40,'#fff',2.4)}철저히 진행</span></div></div>`,'data-in="15.1" data-a="pop"')}
 </div></section>`;
 
 /* S3 기술적 본인인증 절차 */
@@ -207,25 +206,27 @@ ${LR(396,79.4,2,'#1268B0','실제 사용 용도 확인','target','','83.9')}
 ${LR(576,85.8,3,'#50A8E0','부정개통 주의사항 안내','alert',`<span class="fp" style="background:#E0484E;height:52px;font-size:27px;padding:0 22px" data-in="86.9" data-a="pop">반드시</span>`)}
 </div></section>`;
 
-/* S9 금지 행위 (조항은 작게, 금지 내용은 크게) */
-const PR=(x,t,ic,l1,l2)=>CD(x,262,780,330,`
- <div class="B" style="left:325px;top:34px;width:130px;height:130px"><div class="B" style="left:15px;top:15px">${tile(ic,'#8A96A2',100)}</div>${BAN(130,t+0.4)}</div>
- <div class="B" style="left:0;width:780px;top:190px;text-align:center;font-size:30px;font-weight:700;color:#3E4E5C;white-space:nowrap">${l1}</div>
- <div class="B" style="left:0;width:780px;top:236px;text-align:center;font-size:54px;font-weight:800;color:#D23C43;white-space:nowrap">${l2}</div>`,`data-in="${t}" data-a="pop"`,'border:3px solid #F2C6C9');
+/* S9 금지 행위 (조항은 작게, 금지 행동은 크게) */
+const PR=(x,t,ic,l1,l2)=>CD(x,262,760,372,`
+ <div class="B" style="left:295px;top:30px;width:170px;height:170px"><div class="B" style="left:30px;top:30px">${tile(ic,'#8A96A2',110)}</div>${BAN(170,t+0.4)}</div>
+ <div class="B" style="left:0;width:760px;top:222px;text-align:center;font-size:30px;font-weight:700;color:#55687A;white-space:nowrap">${l1}</div>
+ <div class="B" style="left:0;width:760px;top:266px;text-align:center;font-size:60px;font-weight:800;color:#0B2D4B;white-space:nowrap">${l2}</div>`,`data-in="${t}" data-a="pop"`,'border:3px solid #F2C6C9');
+const LAWS=(fs,h,ic)=>[['89.2','「전기통신사업법」 제50조(금지행위)'],['91.0','방송미디어통신위원회 가이드라인'],['93.9','동법 제30조']].map(([t,x])=>`<span class="src" style="font-size:${fs}px;height:${h}px" data-in="${t}">${icon('doc',ic,'#8A99A6',2)}${x}</span>`);
 H+=`<section class="scene" data-s="88.8" data-e="105.2"><div class="zoom">
-${C(960,166,`<div style="display:flex;gap:14px"><span class="src" data-in="89.2">${icon('doc',24,'#7C8C9A',2)}「전기통신사업법」 제50조(금지행위)</span><span class="src" data-in="91.0">${icon('doc',24,'#7C8C9A',2)}방송미디어통신위원회 가이드라인</span><span class="src" data-in="93.9">${icon('doc',24,'#7C8C9A',2)}동법 제30조</span></div>`)}
-${PR(150,95.2,'doc','실제 가입 의사를 제대로 확인하지 않고','계약 체결')}
+${C(960,448,`<div style="display:flex;gap:14px">${LAWS(29,64,28).join('')}</div>`,'data-out="94.6"')}
+${C(960,180,`<div style="display:flex;gap:12px">${LAWS(23,50,22).map(x=>x.replace(/ data-in="[0-9.]+"/,'')).join('')}</div>`,'data-in="94.8" data-a="down"')}
+${PR(170,95.3,'doc','실제 가입 의사를 제대로 확인하지 않고','계약 체결')}
 ${PR(990,100.1,'swap','통신 서비스를','타인에게 제공·대여')}
-${C(960,700,`<span class="fp" style="background:#E0484E;height:78px;font-size:40px;padding:0 50px;border-radius:39px">${icon('ban',40,'#fff',2.6)}엄격히 금지</span>`,'data-in="103.0" data-a="pop" data-pulse="103.8"')}
+${C(960,728,`<span class="fp" style="background:#E0484E;height:84px;font-size:44px;padding:0 54px;border-radius:42px;box-shadow:0 12px 28px rgba(224,72,78,.32)">${icon('ban',44,'#fff',2.6)}엄격히 금지</span>`,'data-in="103.0" data-a="pop" data-pulse="103.8"')}
 </div></section>`;
 
 /* S10 휴대폰 대출 대상 */
 const PP=(x,t,opts,label)=>B(x,0,`<div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:180px">${person(opts)}<span class="wp" style="height:52px;font-size:27px;padding:0 20px">${label}</span></div>`,`data-in="${t}" data-a="pop"`);
 H+=`<section class="scene" data-s="105.0" data-e="125.0"><div class="zoom">
-${CD(110,216,900,436,`<div class="B" style="left:0;top:96px;width:900px;height:260px">
+${CD(90,216,900,436,`<div class="B" style="left:0;top:96px;width:900px;height:260px">
  ${PP(60,108.9,{w:116,body:'#50A8E0'},'청년층')}${PP(260,109.7,{w:116,body:'#1268B0'},'구직자')}${PP(460,110.5,{w:116,body:'#0B3A63'},'저신용자')}${PP(660,113.9,{w:116,body:'#7E8C9A',kind:'elder'},'고령자')}</div>`,'data-in="105.2" data-a="pop"')}
-${B(1098,192,`<div class="bub" style="width:695px;--tx:52%">"신용과 관계없이 휴대폰을 개통해 주면<br>현금을 지급하겠다"</div>`,'data-in="115.4" data-a="pop"')}
-${C(1460,500,person({w:125,kind:'hood'}),'data-in="115.2" data-a="pop"')}
+${C(1430,290,`<div class="bub" style="--tx:50%">신용과 관계없이<br>휴대폰만 개통해 주시면 현금 드려요</div>`,'data-in="115.4" data-a="pop"')}
+${C(1430,520,person({w:125,kind:'hood'}),'data-in="115.2" data-a="pop"')}
 ${C(960,752,`<span class="fp" style="background:#E0484E">휴대폰 대출(일명 내구제 대출)</span>`,'data-in="120.0" data-a="pop"')}
 </div></section>`;
 
@@ -234,8 +235,8 @@ H+=`<section class="scene" data-s="124.3" data-e="145.0"><div class="zoom">
 ${C(360,490,person({w:120}),'data-in="124.8" data-a="pop"')}
 ${C(360,612,`<span class="wp" style="height:52px;font-size:27px;padding:0 20px">명의자</span>`,'data-in="124.8"')}
 ${C(960,490,person({w:130,kind:'hood'}),'data-in="125.2" data-a="pop"')}
-${C(690,236,`<div class="bub" style="--tx:80%">"선불이라 소액결제 등 사용이 안되어<br>사용 요금이 청구되지 않는다"</div>`,'data-in="125.6" data-a="pop"')}
-${C(1330,330,`<div class="bub" style="--tx:14%">"단순 개통 알바 및 신용 확인 절차일 뿐"</div>`,'data-in="130.4" data-a="pop"')}
+${C(700,250,`<div class="bub" style="--tx:78%">선불이라 소액결제도 안 되고<br>요금 청구될 일 없어요</div>`,'data-in="125.6" data-a="pop"')}
+${C(1220,250,`<div class="bub" style="--tx:22%">단순 개통 알바예요<br>신용 확인 절차일 뿐이에요</div>`,'data-in="130.4" data-a="pop"')}
 ${ARW(560,480,'#8EC1E8',134.3)}
 ${C(810,500,`<span class="mini" style="width:80px;height:80px;border-radius:20px;background:#1268B0">${icon('sim',44,'#fff',2.2)}</span>`,'data-in="134.3" data-a="pop" data-path="134.3,-450,0;134.6,-450,0;135.5,0,0"')}
 ${ARW(1150,480,'#E0484E',137.2,150)}
@@ -258,13 +259,13 @@ ${C(960,744,`<span class="fp" style="background:#E0484E">위법 행위</span>`,'
 
 /* S13 명의자 처벌 */
 H+=`<section class="scene" data-s="155.2" data-e="171.3"><div class="zoom">
-${CD(382,167,616,104,`<div class="B" style="left:28px;top:20px">${person({w:46,body:'#E0484E'})}</div>
- <div class="B" style="left:96px;top:16px;display:flex;align-items:center;gap:12px"><span style="font-size:30px;font-weight:800;color:#0B2D4B">명의자</span><span style="font-size:23px;font-weight:700;color:#D23C43;background:#FDECEC;padding:3px 12px;border-radius:12px">본인의 의도와 상관없이</span></div>
- <div class="B" style="left:96px;top:60px;font-size:25px;font-weight:700;color:#D23C43" data-in="158.2">부정 개통 · 대포폰 제공 가담</div>`,'data-in="155.9" data-a="pop"')}
-${CD(1043,167,495,104,`<div class="B" style="left:26px;top:26px"><span class="mini" style="background:#0B3A63">${icon('doc',28,'#fff',2.2)}</span></div><div class="B" style="left:94px;top:33px;font-size:26px;font-weight:700;color:#0B2D4B;white-space:nowrap">「전기통신사업법」 제30조 · 제97조</div>`,'data-in="161.2" data-a="pop"')}
-${CD(382,298,557,227,`<div class="B" style="left:0;width:557px;top:44px;text-align:center;font-size:74px;font-weight:800;color:#D23C43;line-height:1">1년 이하</div><div class="B lab" style="left:0;width:557px;top:142px;font-size:36px">징역</div>`,'data-in="163.8" data-a="pop"')}
-${CD(982,298,557,227,`<div class="B" style="left:0;width:557px;top:44px;text-align:center;font-size:74px;font-weight:800;color:#D23C43;line-height:1">5천만 원 이하</div><div class="B lab" style="left:0;width:557px;top:142px;font-size:36px">벌금</div>`,'data-in="165.2" data-a="pop"')}
-${CD(382,558,1157,146,`<div style="height:146px;display:flex;align-items:center;justify-content:center;gap:26px">${tile('scale','#1268B0',84)}<span style="font-size:42px;font-weight:800;color:#0B2D4B">불법 사용에 따른 <span style="color:#D23C43">민·형사상 책임</span></span></div>`,'data-in="167.6" data-a="pop"')}
+${C(960,190,`<div class="card" style="display:flex;align-items:center;gap:22px;height:104px;padding:0 40px;border-radius:26px">${person({w:52,body:'#E0484E'})}
+  <div><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px;font-weight:800;color:#0B2D4B">명의자</span><span style="font-size:24px;font-weight:700;color:#D23C43;background:#FDECEC;padding:3px 12px;border-radius:12px">본인의 의도와 상관없이</span></div>
+  <div style="font-size:26px;font-weight:700;color:#D23C43;margin-top:4px" data-in="158.2">부정 개통 · 대포폰 제공 가담</div></div></div>`,'data-in="155.9" data-a="pop"')}
+${C(960,282,`<span class="src" style="font-size:23px;height:48px">${icon('doc',22,'#8A99A6',2)}「전기통신사업법」 제30조 · 제97조</span>`,'data-in="161.2" data-a="fade"')}
+${CD(382,320,557,214,`<div class="B" style="left:0;width:557px;top:40px;text-align:center;font-size:72px;font-weight:800;color:#D23C43;line-height:1">1년 이하</div><div class="B lab" style="left:0;width:557px;top:134px;font-size:36px">징역</div>`,'data-in="163.8" data-a="pop"')}
+${CD(981,320,557,214,`<div class="B" style="left:0;width:557px;top:40px;text-align:center;font-size:72px;font-weight:800;color:#D23C43;line-height:1">5천만 원 이하</div><div class="B lab" style="left:0;width:557px;top:134px;font-size:36px">벌금</div>`,'data-in="165.2" data-a="pop"')}
+${CD(382,560,1156,140,`<div style="height:140px;display:flex;align-items:center;justify-content:center;gap:26px">${tile('scale','#1268B0',84)}<span style="font-size:42px;font-weight:800;color:#0B2D4B">불법 사용에 따른 <span style="color:#D23C43">민·형사상 책임</span></span></div>`,'data-in="167.6" data-a="pop"')}
 </div></section>`;
 
 /* S14 회원 제재 */

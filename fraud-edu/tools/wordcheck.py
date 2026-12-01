@@ -16,11 +16,18 @@ else:
     for op,i1,i2,j1,j2 in sm.get_opcodes():
         if op!='equal': print(f'  {op}: 원문「{a[max(0,i1-8):i2+8]}」 / 자막「{b[max(0,j1-8):j2+8]}」')
 ref=re.sub(r'\s+','',allref)
-ok_extra={'VS','≠'}
+ok_extra={'VS','≠','+'}
 print('== 화면 문구 단어 검사 (원고 전체에 없는 단어)')
 bad=0
+bubs=[]; infl=[]
 for lab in texts['labels']+texts.get('badges',[]):
+    if lab.startswith('[말풍선] '): bubs.append(lab[6:]); continue
     toks=[t for t in re.split(r'[\s·,()（）「」『』\'"“”‘’.!?~\-/:]+',lab) if t]
     miss=[t for t in toks if t not in ref and not re.fullmatch(r'[0-9ⅠⅡⅢⅣ]+',t) and t not in ok_extra]
-    if miss: bad+=1; print(f'  「{lab}」 → 원고에 없음: {miss}')
+    soft=[t for t in miss if len(t)>=3 and t[:-1] in ref]   # 원고 단어의 어미만 바뀐 경우
+    hard=[t for t in miss if t not in soft]
+    if soft: infl.append((lab,soft))
+    if hard: bad+=1; print(f'  「{lab}」 → 원고에 없음: {hard}')
 print('  문제 없음' if not bad else f'  {bad}건')
+for lab,soft in infl: print(f'  (참고) 「{lab}」: 원고 단어의 어미만 바뀜 {soft}')
+for bb in bubs: print(f'  (말풍선, 말투 "~요" 허용) 「{bb}」')

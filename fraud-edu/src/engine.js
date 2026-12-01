@@ -187,9 +187,26 @@ function checkFrame(t){
   });return issues;
 }
 window.__texts=function(){const out=[];const w=document.createTreeWalker(document.getElementById('scenes'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t)}
-  const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push(own)});
+  const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push((el.closest('.bub')?'[말풍선] ':'')+own)});
   return {subs:(window.SUBS||[]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
-window.__setup=function(){init();return document.fonts.ready.then(()=>{if(window.__afterFonts)window.__afterFonts();seek(0);return {duration:window.DURATION}})};
+/* 자동 맞춤: 장면 내용을 화면 가운데(960,499)에 두고, 좌우 여백 110px·위 128·아래 870 안에 들어가게 (최대 1.08배) */
+function autofit(){
+  document.querySelectorAll('.zoom').forEach(z=>{
+    if(z.dataset.fit==='0')return;
+    const prev=z.style.transform; z.style.transform='none';
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    z.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect();
+      if(r.width<1||r.height<1||r.width>=1800||r.height>=1000)return;
+      x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
+    if(x1<x0){z.style.transform=prev;return}
+    const w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const k=Math.min(+(z.dataset.zmax||1.08),1700/w,742/h);
+    z.style.transformOrigin=`${cx}px ${cy}px`;
+    z.style.transform=`translate(${960-cx}px,${499-cy}px) scale(${k})`;
+    z.dataset.fitInfo=[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h),k.toFixed(3)].join(',');
+  });
+}
+window.__setup=function(){init();return document.fonts.ready.then(()=>{if(window.__afterFonts)window.__afterFonts();autofit();seek(0);return {duration:window.DURATION}})};
 window.seek=seek;window.__checkSubs=checkSubs;window.__checkFrame=checkFrame;
 })();
