@@ -52,6 +52,11 @@ async function check(browser) {
     for (const k of iss) runs[k] = runs[k] ? [runs[k][0], t] : [t, t];
   }
   console.log(rep ? `빈 화면·빈 박스 ${rep}건` : '빈 화면·빈 박스 없음');
+  // 카드 안 정렬: 각 장면이 다 그려진 시점(끝나기 0.5초 전)
+  const ends = await page.evaluate(() => [...document.querySelectorAll('.scene')].map(s => +s.dataset.e - 0.5));
+  let inner = 0;
+  for (const t of ends) { const iss = await page.evaluate(t => window.__checkInner(t), t); for (const i of iss) { console.log(`카드 정렬 | ${t.toFixed(1)}s | ${i}`); inner++; } }
+  console.log(inner ? `카드 안 정렬 ${inner}건` : '카드 안 정렬 문제 없음');
 }
 
 function ffmpegChunk(file, fps) {

@@ -203,6 +203,22 @@ window.__checkEmpty=function(t){seek(t);const out=[];const subOn=subEl.style.vis
   root.querySelectorAll('.card,.cd').forEach(c=>{if(effOp(c)<0.3)return;let has=false;
     c.querySelectorAll('*').forEach(el=>{if(!has&&isLeaf(el)&&effOp(el)>0.3)has=true});if(!has)out.push('빈 박스:'+(c.textContent||'').trim().slice(0,16))});
   return out};
+/* 카드 안 정렬 검사: 보이는 카드마다 안쪽 내용의 좌우 여백 차이(가로)와 위아래 여백 차이(세로) */
+window.__checkInner=function(t){seek(t);const out=[];
+  document.querySelectorAll('#scenes .card,#scenes .cd,#scenes .imp').forEach(c=>{if(effOp(c)<0.5)return;
+    if(c.parentElement&&c.parentElement.closest('.card,.cd,.imp'))return;
+    const cr=c.getBoundingClientRect();if(cr.width<120)return;
+    const hd=c.querySelector('.imp-hd');const top0=hd?hd.getBoundingClientRect().bottom:cr.top;
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    const add=r=>{if(r.width<2||r.height<2)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)};
+    c.querySelectorAll('*').forEach(el=>{if(el.closest('.imp-hd'))return;if(effOp(el)<0.5)return;
+      if(el.tagName==='svg'||el.tagName==='IMG'||el.classList.contains('tile')||el.classList.contains('stp')||el.classList.contains('cond')||el.classList.contains('wp')||el.classList.contains('fp')||el.classList.contains('cbx')||el.classList.contains('mini')||el.classList.contains('tag')){add(el.getBoundingClientRect());return}
+      for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim()){const rg=document.createRange();rg.selectNodeContents(n);add(rg.getBoundingClientRect())}}});
+    if(x1<x0)return;const L=x0-cr.left,R=cr.right-x1,T=y0-top0,Bm=cr.bottom-y1;
+    const name=(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,14);
+    if(Math.abs(L-R)>14)out.push(`가로 ${Math.round(L)}/${Math.round(R)} :${name}`);
+    if(Math.abs(T-Bm)>40)out.push(`세로 ${Math.round(T)}/${Math.round(Bm)} :${name}`);});
+  return out};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
 /* 자동 맞춤 v3: 장면 끝 무렵의 최종 위치로, 장면에 한 번이라도 나오는 모든 요소를 재서
    화면 가운데(960,505)에 놓는다. 폭 1560(좌우 여백 180 이상), 높이 690(위 160~아래 850), 최대 1.08배 */

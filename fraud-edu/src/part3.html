@@ -163,16 +163,15 @@ ${MC(745,t1b+0.5,2,'monitor','#1268B0','멤버십 개통','온라인',S('26c'))}
 ${MC(1235,t1b+1.0,3,'headset','#50A8E0','N플랫폼 개통','',S('26c'))}
 </div></section>`;
 
-/* P2 N스마트 = 대면 개통 전용 */
+/* P2 N스마트 = 대면 개통 전용 (두 카드 같은 구조) */
 const DASH=`<svg width="116" height="162" viewBox="0 0 120 168"><circle cx="60" cy="56" r="34" fill="none" stroke="#AEBBC7" stroke-width="4" stroke-dasharray="8 7"/><path d="M6 166C6 128 30 104 60 104s54 24 54 62" fill="none" stroke="#AEBBC7" stroke-width="4" stroke-dasharray="8 7"/></svg>`;
+const ART=(html)=>`<div class="B" style="left:0;width:640px;top:118px;height:180px;display:flex;justify-content:center;align-items:flex-end;gap:44px">${html}</div>`;
+const LBL=(small,big,col,t1,t2)=>`<div class="B" style="left:0;width:640px;top:322px;text-align:center;font-size:26px;font-weight:700;color:#6A7C8C" ${t1?`data-in="${t1}"`:''}>${small}</div><div class="B" style="left:0;width:640px;top:360px;text-align:center;font-size:38px;font-weight:800;color:${col}" ${t2?`data-in="${t2}"`:''}>${big}</div>`;
 H+=`<section class="scene" ${SPAN('27a','28a')}><div class="zoom">
-${CD(220,250,640,440,`<div class="B" style="left:0;width:640px;top:40px;text-align:center"><span class="fp" style="background:#0B3A63;height:54px;font-size:28px;box-shadow:none">N스마트</span></div>
- <div class="B" style="left:0;width:640px;top:128px;display:flex;justify-content:center;gap:40px;align-items:flex-end">${person({w:120,body:'#0B3A63'})}${person({w:120,body:'#50A8E0'})}</div>
- <div class="B lab" style="left:0;width:640px;top:336px;font-size:34px">대면 개통 전용 시스템</div>`,`data-in="${S('27a')}" data-a="pop"`)}
-${CD(1060,250,640,440,`<div class="B" style="left:0;width:640px;top:40px;display:flex;justify-content:center;gap:12px"><span class="wp" style="height:52px;font-size:27px">간편인증</span><span class="wp" style="height:52px;font-size:27px">안면인증</span></div>
- <div class="B" style="left:0;width:640px;top:126px;display:flex;justify-content:center;gap:40px;align-items:flex-end"><div style="position:relative">${DASH}${BAN(150,W('27d','허용되지'))}</div><div style="margin-bottom:10px">${phoneSVG({w:80,mode:'check'})}</div></div>
- <div class="B" style="left:0;width:640px;top:318px;text-align:center;font-size:27px;font-weight:700;color:#55687A" data-in="${S('27c')}">명의자를 직접 만나지 않고</div>
- <div class="B" style="left:0;width:640px;top:358px;text-align:center;font-size:38px;font-weight:800;color:#D23C43" data-in="${W('27c','인증만으로')}">인증만으로 개통</div>`,`data-in="${S('27b')}" data-a="pop"`,'border:3px solid #F2C6C9')}
+${CD(220,250,640,460,`<div class="B" style="left:0;width:640px;top:38px;text-align:center"><span class="fp" style="background:#0B3A63;height:54px;font-size:28px;box-shadow:none">N스마트</span></div>
+ ${ART(person({w:120,body:'#0B3A63'})+person({w:120,body:'#50A8E0'}))}${LBL('회원이 고객을 직접 만나는','대면 개통 전용 시스템','#0B2D4B')}`,`data-in="${S('27a')}" data-a="pop"`)}
+${CD(1060,250,640,460,`<div class="B" style="left:0;width:640px;top:38px;display:flex;justify-content:center;gap:12px"><span class="wp" style="height:54px;font-size:27px">간편인증</span><span class="wp" style="height:54px;font-size:27px">안면인증</span></div>
+ ${ART(`<div style="position:relative;width:116px;height:162px">${DASH}${BAN(170,W('27d','허용되지'))}</div>`+phoneSVG({w:80,mode:'check'}))}${LBL('명의자를 직접 만나지 않고','인증만으로 개통','#D23C43',S('27c'),W('27c','인증만으로'))}`,`data-in="${S('27b')}" data-a="pop"`,'border:3px solid #F2C6C9')}
 </div></section>`;
 
 /* P3 반드시 대면 → 서류 직접 작성·서명 */
@@ -198,14 +197,15 @@ ${B(190,200,`<div class="imp" style="width:1540px;height:500px"><div class="imp-
  ${ST(1165,W('29d','검증 불가'),'ban','#E0484E','검증 불가 시<br>개통 제한')}</div>`,`data-in="${S('29a')}" data-a="pop"`)}
 </div></section>`;
 
-/* P5 다회선 개통 */
-const MINI=(t)=>`<div data-in="${t}" data-a="pop">${phoneSVG({w:58,mode:'apps'})}</div>`;
+/* P5 다회선 개통 (한 카드 안에, 바닥선 맞춤) */
+const MINI=(t)=>`<div data-in="${t}" data-a="pop">${phoneSVG({w:62,mode:'apps'})}</div>`;
 const t30=W('30a','다회선');
 H+=`<section class="scene" ${SPAN('30a','31a')}><div class="zoom">
-${CD(560,220,800,420,`<div class="B" style="left:0;width:800px;top:40px;text-align:center"><span class="fp" style="background:#0B3A63;height:54px;font-size:28px;box-shadow:none">동일 명의자</span></div>
- <div class="B" style="left:0;width:800px;top:128px;display:flex;justify-content:center;align-items:flex-end;gap:56px">${person({w:120,body:'#1268B0'})}<div style="display:flex;gap:16px;margin-bottom:12px">${MINI(t30)}${MINI(t30+0.25)}${MINI(t30+0.5)}${MINI(t30+0.75)}</div></div>
- <div class="B" style="left:0;width:800px;top:332px;text-align:center" data-in="${t30}" data-a="pop"><span class="wp" style="height:54px;font-size:28px;color:#1268B0">다회선 개통</span></div>`,`data-in="${S('30a')}" data-a="pop"`)}
-${C(960,712,`<div style="display:flex;gap:14px;align-items:center"><span class="wp" style="color:#D23C43" data-in="${W('30b','불법 스팸')}">불법 스팸</span><span class="wp" style="color:#D23C43" data-in="${W('30b','대포폰')}">대포폰</span><span class="fp" style="background:#E0484E" data-in="${W('30b','범죄에')}" data-a="pop">${icon('alert',28,'#fff',2.4)}범죄에 악용될 우려</span></div>`)}
+${CD(510,190,900,540,`<div class="B" style="left:0;width:900px;top:38px;text-align:center"><span class="fp" style="background:#0B3A63;height:54px;font-size:28px;box-shadow:none">동일 명의자</span></div>
+ <div class="B" style="left:0;width:900px;top:118px;height:182px;display:flex;justify-content:center;align-items:flex-end;gap:56px">${person({w:130,body:'#1268B0'})}<div style="display:flex;gap:18px;align-items:flex-end">${MINI(t30)}${MINI(t30+0.25)}${MINI(t30+0.5)}${MINI(t30+0.75)}</div></div>
+ <div class="B" style="left:0;width:900px;top:322px;text-align:center" data-in="${t30}" data-a="pop"><span class="wp" style="height:54px;font-size:29px;color:#1268B0">다회선 개통</span></div>
+ <div class="B" style="left:90px;width:720px;top:404px;height:2px;background:#F2D3D5" data-in="${W('30b','불법 스팸')}" data-a="growx"></div>
+ <div class="B" style="left:0;width:900px;top:428px;display:flex;justify-content:center;gap:14px;align-items:center"><span class="wp" style="color:#D23C43" data-in="${W('30b','불법 스팸')}">불법 스팸</span><span class="wp" style="color:#D23C43" data-in="${W('30b','대포폰')}">대포폰</span><span class="fp" style="background:#E0484E" data-in="${W('30b','범죄에')}" data-a="pop">${icon('alert',28,'#fff',2.4)}범죄에 악용될 우려</span></div>`,`data-in="${S('30a')}" data-a="pop"`)}
 </div></section>`;
 
 /* P6 멤버십 개통 = 직접 만나지 않음 */
@@ -223,27 +223,27 @@ H+=`<section class="scene" ${SPAN('32a','33a')}><div class="zoom">
 ${CD(150,260,320,400,`<div class="B" style="left:0;width:320px;top:70px;display:flex;justify-content:center">${phoneSVG({w:96,mode:'blank'})}</div><div class="ctr" style="left:160px;top:168px"><span class="mini" style="width:56px;height:56px;background:#1268B0">${icon('key',32,'#fff',2.2)}</span></div>
  <div class="B lab" style="left:0;width:320px;top:300px;font-size:31px">시스템 인증</div>`,`data-in="${S('32a')}" data-a="pop"`)}
 ${C(560,460,`<div style="width:84px;height:84px;border-radius:50%;background:#0B3A63;color:#fff;font-size:50px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(9,62,102,.25)">+</div>`,`data-in="${W('32a','별개로')}" data-a="pop"`)}
-${CD(650,230,520,460,`<div class="B" style="left:0;width:520px;top:40px;display:flex;justify-content:center;align-items:center;gap:14px"><span class="mini" style="background:#1268B0">${icon('call',28,'#fff',2.2)}</span><div><div style="font-size:31px;font-weight:800;color:#0B2D4B">회원 해피콜</div><div style="font-size:23px;font-weight:600;color:#6A7C8C">접수 후 직접 연락</div></div></div>
- <div class="B" style="left:120px;top:160px;display:flex;flex-direction:column;gap:22px">${CR('본인 확인',W('32c','본인 확인'))}${CR('가입의사',W('32c','가입의사'))}${CR('사용 용도',W('32c','사용 용도'))}</div>`,`data-in="${S('32b')}" data-a="pop"`)}
+${CD(650,250,520,420,`<div class="B" style="left:0;width:520px;top:40px;display:flex;justify-content:center;align-items:center;gap:14px"><span class="mini" style="background:#1268B0">${icon('call',28,'#fff',2.2)}</span><div><div style="font-size:31px;font-weight:800;color:#0B2D4B">회원 해피콜</div><div style="font-size:23px;font-weight:600;color:#6A7C8C">접수 후 직접 연락</div></div></div>
+ <div class="B" style="left:0;width:520px;top:150px;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;gap:22px">${CR('본인 확인',W('32c','본인 확인'))}${CR('가입의사',W('32c','가입의사'))}${CR('사용 용도',W('32c','사용 용도'))}</div></div>`,`data-in="${S('32b')}" data-a="pop"`)}
 ${ARW(1270,440,'#1268B0',W('32d','녹취')-0.6,130)}
 ${CD(1500,280,300,360,`<div class="B" style="left:90px;top:60px">${tile('mic','#E0484E',120)}</div><div class="B lab" style="left:0;width:300px;top:208px;font-size:31px">통화 녹취</div>
  <div class="B" style="left:0;width:300px;top:262px;text-align:center" data-in="${W('32d','반드시')}" data-a="pop"><span class="fp" style="background:#E0484E;height:48px;font-size:25px;padding:0 20px;box-shadow:none">반드시</span></div>`,`data-in="${W('32d','녹취')-0.2}" data-a="pop"`)}
 </div></section>`;
 
-/* P8 ★중요 — 멤버십 주의사항 (E33) */
-const REC=(ic,bg,txt,t)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:12px" data-in="${t}" data-a="pop">${tile(ic,bg,92)}<span style="font-size:26px;font-weight:800;color:#0B2D4B;white-space:nowrap">${txt}</span></div>`;
-H+=`<section class="scene" ${SPAN('33a','34a')}><div class="zoom">
-${B(220,140,`<div class="imp" style="width:1480px;height:690px"><div class="imp-hd">${icon('alert',36,'#fff',2.4)}중요 · 주의사항</div>
- <div class="B" style="left:0;width:1470px;top:112px;display:flex;justify-content:center;gap:16px"><span class="cond" data-in="${W('33a','본인 확인이')}">${icon('alert',26,'#C8333A',2.4)}본인 확인이 되지 않거나</span><span class="cond" data-in="${W('33a','사용 용도가')}">${icon('alert',26,'#C8333A',2.4)}사용 용도가 불분명할 경우</span></div>
- <div class="stp" style="left:305px;top:192px;width:360px;height:206px" data-in="${W('33b','즉시')}" data-a="pop">${tile('stop','#E0484E',96)}<div class="t" style="font-size:31px">멤버십 개통<br>즉시 중단</div></div>
- ${CHEV(765,275,W('33b','내방'))}
- <div class="stp" style="left:905px;top:192px;width:360px;height:206px" data-in="${W('33b','내방')}" data-a="pop">${tile('store','#1268B0',96)}<div class="t" style="font-size:31px">내방(대면) 개통<br>전환</div></div>
- <div class="B" style="left:120px;width:1230px;top:420px;height:2px;background:#F2D3D5" data-in="${S('33c')}" data-a="growx"></div>
- <div class="B" style="left:0;width:1470px;top:448px;display:flex;justify-content:center;align-items:center;gap:44px">
-   <div style="font-size:26px;font-weight:700;color:#55687A;white-space:nowrap" data-in="${S('33c')}">추가 확인 기록</div>
+/* P8 ★중요 — 멤버십 주의사항 (E33): 1단계 주의사항 카드(가운데) → 2단계 위로 줄고 아래 '추가 확인 기록' */
+const REC=(ic,bg,txt,t)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:12px" data-in="${t}" data-a="pop">${tile(ic,bg,96)}<span style="font-size:27px;font-weight:800;color:#0B2D4B;white-space:nowrap">${txt}</span></div>`;
+const t33c=S('33c');
+H+=`<section class="scene" ${SPAN('33a','34a')}><div class="zoom" data-fit="0" style="--z:1">
+${C(960,505,`<div class="imp" style="width:1540px;height:460px"><div class="imp-hd">${icon('alert',36,'#fff',2.4)}중요 · 주의사항</div>
+ <div class="B" style="left:0;width:1530px;top:112px;display:flex;justify-content:center;gap:16px"><span class="cond" data-in="${W('33a','본인 확인이')}">${icon('alert',26,'#C8333A',2.4)}본인 확인이 되지 않거나</span><span class="cond" data-in="${W('33a','사용 용도가')}">${icon('alert',26,'#C8333A',2.4)}사용 용도가 불분명할 경우</span></div>
+ <div class="stp" style="left:285px;top:196px;width:360px;height:210px" data-in="${W('33b','즉시')}" data-a="pop">${tile('stop','#E0484E',100)}<div class="t" style="font-size:31px">멤버십 개통<br>즉시 중단</div></div>
+ ${CHEV(745,281,W('33b','내방'))}
+ <div class="stp" style="left:885px;top:196px;width:360px;height:210px" data-in="${W('33b','내방')}" data-a="pop">${tile('store','#1268B0',100)}<div class="t" style="font-size:31px">내방(대면) 개통<br>전환</div></div></div>`,`data-in="${S('33a')}" data-a="pop" data-kf="${S('33a')},0,0,1;${t33c-0.2},0,0,1;${t33c+0.5},0,-180,0.76"`)}
+${C(960,672,`<div class="card" style="width:1170px;height:250px;border-radius:28px;border:3px solid #F2C6C9;display:flex;align-items:center;justify-content:center;gap:46px">
+   <div style="font-size:28px;font-weight:800;color:#55687A;white-space:nowrap;line-height:1.3;text-align:center">추가 확인<br>기록</div>
    ${REC('camera','#50A8E0','유심 사진',W('33c','유심 사진'))}${REC('doc','#1268B0','개통동의서',W('33c','개통동의서'))}${REC('video','#0B3A63','영상통화',W('33c','영상통화'))}
-   <div data-in="${W('33d','방패')-0.5}" data-a="fade">${icon('arrowR',40,'#1268B0',2.8)}</div>
-   <div style="display:flex;flex-direction:column;align-items:center;gap:8px" data-in="${W('33d','방패')}" data-a="pop">${shieldSVG(104)}<span style="font-size:27px;font-weight:800;color:#1268B0;white-space:nowrap">소중한 방패</span></div></div></div>`,`data-in="${S('33a')}" data-a="pop"`)}
+   <div data-in="${W('33d','방패')-0.5}" data-a="fade">${icon('arrowR',44,'#1268B0',2.8)}</div>
+   <div style="display:flex;flex-direction:column;align-items:center;gap:8px" data-in="${W('33d','방패')}" data-a="pop">${shieldSVG(104)}<span style="font-size:28px;font-weight:800;color:#1268B0;white-space:nowrap">소중한 방패</span></div></div>`,`data-in="${t33c+0.4}" data-a="up"`)}
 </div></section>`;
 
 /* P9 회원 해피콜 표준 스크립트 소개 */
@@ -255,7 +255,7 @@ ${C(1680,470,PER({w:120,body:'#50A8E0'},'명의자'),`data-in="${S('34a')}" data
 <svg class="B" style="left:330px;top:440px" width="1260" height="20" data-in="${S('34a')}" data-a="fade"><path d="M6 10H1254" stroke="#9CC6E6" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/></svg>
 ${C(960,450,tile('call','#1268B0',100),`data-in="${S('34a')}" data-a="pop" data-out="${S('34c')-0.3}"`)}
 ${B(450,250,`<div class="card" style="width:1020px;height:470px;border-radius:28px;overflow:hidden"><div style="height:76px;background:#0B3A63;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:31px;font-weight:800">${icon('call',30,'#fff',2.2)}회원 해피콜 표준 스크립트</div>
- <div style="padding:30px 70px;display:flex;flex-direction:column;gap:18px">${QL.map(([q,l],i)=>`<div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#0B2D4B" data-in="${(S('34c')+0.4+i*0.35).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:40px;border-radius:20px;background:#0B3A63;color:#fff;font-size:23px;font-weight:800">${q}</span>${l}</div>`).join('')}</div>
+ <div style="padding:28px 0 0;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;gap:18px">${QL.map(([q,l],i)=>`<div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#0B2D4B" data-in="${(S('34c')+0.4+i*0.35).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:40px;border-radius:20px;background:#0B3A63;color:#fff;font-size:23px;font-weight:800">${q}</span>${l}</div>`).join('')}</div></div>
  <div class="B" style="left:0;width:1020px;top:404px;text-align:center" data-in="${W('34d','본인 여부')}" data-a="pop"><span class="fp" style="background:#1268B0;height:50px;font-size:25px;box-shadow:none">${icon('checkcircle',28,'#fff',2.4)}본인 여부 · 사기 피해 가능성 체크</span></div></div>`,`data-in="${S('34c')-0.2}" data-a="pop"`)}
 </div></section>`;
 
@@ -290,7 +290,7 @@ ${intro}`;
     h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab" style="position:relative">${tb}</span>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
     h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab on">${tb}</span>`,`data-in="${on}" data-a="fade" data-d="0.3" ${off?`data-out="${off-0.1}"`:''}`);
     if(off)h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab done">${icon('check',20,'#1268B0',3)}${tb}</span>`,`data-in="${off}" data-a="fade" data-d="0.3"`);});
-  h+=B(430,280,`<div class="card" style="position:relative;width:1060px;height:520px;border-radius:28px">${items.map((it,i)=>{const nx=items[i+1];return `<div class="scr" data-in="${S(it[1])}" data-a="fade" data-d="0.35" ${nx?`data-out="${S(nx[1])-0.35}"`:''}>${it[3]}</div>`}).join('')}</div>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
+  h+=B(430,280,`<div class="card" style="position:relative;width:1060px;height:520px;border-radius:28px">${items.map((it,i)=>{const nx=items[i+1];return `<div class="scr" data-in="${S(it[1])}" data-a="fade" data-d="0.35" ${nx?`data-out="${S(nx[1])-0.35}"`:''}><div class="scr-in">${it[3]}</div></div>`}).join('')}</div>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
   return h+`</div></section>`;};
 const L=(k,html)=>`<div data-in="${S(k)}" data-a="fade" data-d="0.3">${html}</div>`;
 

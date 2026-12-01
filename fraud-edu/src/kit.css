@@ -26,8 +26,11 @@
 .tab{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 18px;border-radius:23px;background:#fff;color:#7C8C9A;font-size:24px;font-weight:700;box-shadow:0 2px 8px rgba(9,62,102,.08);white-space:nowrap}
 .tab.on{background:#0B3A63;color:#fff}
 .tab.done{background:#E3EEF8;color:#1268B0}
-.scr{position:absolute;left:0;top:0;width:1060px;height:520px;padding:44px 56px;font-size:31px;font-weight:600;color:#14273A;line-height:1.62}
+.scr{position:absolute;left:0;top:0;width:1060px;height:520px;padding:36px 56px;font-size:31px;font-weight:600;color:#14273A;line-height:1.62;display:flex;align-items:center;justify-content:center}
+.scr-in{text-align:left}
 .scr .tg{display:inline-block;background:#0B3A63;color:#fff;font-size:25px;font-weight:800;padding:6px 18px;border-radius:18px;margin-bottom:16px}
 .scr b{color:#1268B0;font-weight:800}
 .scr i{font-style:normal;color:#C8333A;font-weight:800;background:#FDECEC;padding:0 10px;border-radius:8px}
 .mono{font-size:24px;font-weight:700;color:#C8333A}
+
+.hlb5{position:absolute;inset:0;border-radius:inherit;border:6px solid #1268B0;pointer-events:none}
