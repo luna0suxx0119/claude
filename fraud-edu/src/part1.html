@@ -205,8 +205,8 @@ ${B(602,366,`<div class="card" style="width:716px;height:297px;border-radius:28p
 
 document.getElementById('scenes').innerHTML=H;
 // 형광 박스를 글자 위치에 맞추기
-(function(){const h=document.getElementById('hdl');if(!h)return;const z=document.querySelector('#hl1').closest('.zoom');
+window.__afterFonts=(function(){const h=document.getElementById('hdl');if(!h)return;const z=document.querySelector('#hl1').closest('.zoom');
  const zr=1.08,orgX=960,orgY=450; const toLocal=(x,y)=>[orgX+(x-orgX)/zr,orgY+(y-orgY)/zr];
- for(const [id,hid] of [['p1','hl1'],['p2','hl2']]){const r=document.getElementById(id).getBoundingClientRect();const [x0]=toLocal(r.left,0),[x1]=toLocal(r.right,0);const e=document.getElementById(hid);e.style.left=(x0-10)+'px';e.style.width=(x1-x0+20)+'px';}})();
+ for(const [id,hid] of [['p1','hl1'],['p2','hl2']]){const r=document.getElementById(id).getBoundingClientRect();const [x0]=toLocal(r.left,0),[x1]=toLocal(r.right,0);const e=document.getElementById(hid);e.style.left=(x0-10)+'px';e.style.width=(x1-x0+20)+'px';}});
 </script>
 </body></html>

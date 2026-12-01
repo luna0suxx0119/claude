@@ -177,6 +177,6 @@ function checkFrame(t){
   });return issues;
 }
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
-window.__setup=function(){init();return document.fonts.ready.then(()=>{seek(0);return {duration:window.DURATION}})};
+window.__setup=function(){init();return document.fonts.ready.then(()=>{if(window.__afterFonts)window.__afterFonts();seek(0);return {duration:window.DURATION}})};
 window.seek=seek;window.__checkSubs=checkSubs;window.__checkFrame=checkFrame;
 })();
