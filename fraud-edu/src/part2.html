@@ -114,16 +114,16 @@ ${C(960,630,`<div style="display:flex;gap:16px"><span class="pchip" data-in="0.7
 </div></section>`;
 
 /* S1 두 가지 기본 원칙 */
-const PC=(x,t,no,ic,bg,label,dim)=>CD(x,306,600,414,`
+const PC=(x,t,no,ic,bg,label,dim,hl)=>CD(x,306,600,414,`
  <div class="B" style="left:0;width:600px;top:44px;text-align:center"><span style="display:inline-block;background:#E3EEF8;color:#1268B0;font-size:26px;font-weight:800;padding:8px 22px;border-radius:20px">${no}</span></div>
  <div class="B" style="left:225px;top:115px">${tile(ic,bg,150)}</div>
  <div class="B lab" style="left:0;width:600px;top:300px;font-size:38px">${label}</div>
- ${dim?`<div class="B" style="left:0;top:0;width:600px;height:414px;border-radius:28px;background:rgba(238,244,251,.66)" data-in="${dim}" data-a="fade"></div>`:''}`,`data-in="${t}" data-a="pop"`);
+ ${dim?`<div class="B" style="left:0;top:0;width:600px;height:414px;border-radius:28px;background:rgba(238,244,251,.66)" data-in="${dim}" data-a="fade"></div>`:''}
+ ${hl?`<div class="B" style="left:0;top:0;width:600px;height:414px;border-radius:28px;border:5px solid #1268B0;box-sizing:border-box" data-in="${hl}" data-a="fade" data-d="0.5"></div>`:''}`,`data-in="${t}" data-a="pop"`);
 H+=`<section class="scene" data-s="2.2" data-e="10.6"><div class="zoom">
 ${C(960,213,`<span class="wp">모든 개통 공통</span>`,'data-in="2.6"')}
-<div data-pulse="8.1">${PC(330,4.8,'원칙 1','idcard','#0B3A63','명의자 본인확인')}</div>
+${PC(330,4.8,'원칙 1','idcard','#0B3A63','명의자 본인확인',0,8.0)}
 ${PC(990,5.5,'원칙 2','chat','#1268B0','가입의사·사용용도 확인',8.0)}
-<div class="B" style="left:330px;top:306px;width:600px;height:414px;border-radius:28px;border:5px solid #1268B0" data-in="8.0" data-a="fade"></div>
 </div></section>`;
 
 /* S2 법 조항(작게) → 해야 할 행동(크게) */
@@ -204,8 +204,8 @@ ${C(960,782,`<div style="display:flex;gap:18px"><span class="fp" style="backgrou
 /* S8 원칙 2 */
 const LR=(y,t,n,bg,txt,ic,extra='',pulse='')=>CD(511,y,898,138,`<div class="lrow" style="height:138px"><span class="num" style="background:${bg}">${n}</span><span>${txt}</span>${extra}<span class="mini" style="margin-left:auto;width:64px;height:64px;background:#E3EEF8">${icon(ic,34,'#1268B0',2.2)}</span></div>`,`data-in="${t}" data-a="pop" ${pulse?`data-pulse="${pulse}"`:''}`);
 H+=`<section class="scene" data-s="77.5" data-e="89.1"><div class="zoom">
-${LR(216,78.0,1,'#0B3A63','가입의사 확인','chat','','82.6')}
-${LR(396,79.4,2,'#1268B0','실제 사용 용도 확인','target','','83.9')}
+${LR(216,78.0,1,'#0B3A63','가입의사 확인','chat')}
+${LR(396,79.4,2,'#1268B0','실제 사용 용도 확인','target')}
 ${LR(576,85.8,3,'#50A8E0','부정개통 주의사항 안내','alert',`<span class="fp" style="background:#E0484E;height:52px;font-size:27px;padding:0 22px" data-in="86.9" data-a="pop">반드시</span>`)}
 </div></section>`;
 
