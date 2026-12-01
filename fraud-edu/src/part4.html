@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>부정개통 예방 교육 — 파트 Ⅳ 제재 및 정리</title>
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="kit.css">
+</head>
+<body><div id="stage">
+<div class="bg"><div class="dots"></div><div class="c1"></div><div class="c2"></div></div>
+<div id="scenes"></div>
+<img id="logo" src="assets/logo_ntelecom.png" alt="">
+<div id="badge"></div>
+<div id="sub"></div>
+</div>
+<script src="engine.js"></script>
+<script src="kit.js"></script>
+<script>
+const {icon,tile,person,phoneSVG,darkPhone,shieldSVG}=FX;
+const {C,B,CD,XB,BAN,ARW,CK,NODE,PER,build,W,S,Ee,SPAN,RING}=KIT;
+/* ---------- 원고 (엑셀 E56~E72, 글자 그대로) ---------- */
+const RAW=[
+['56a','E56','부정개통에 이렇게 <b>엄격한 제재</b>가 적용되는 이유는,'],
+['56b','E56','정부가 대포폰 개통을 <b>보이스피싱 범죄의 핵심 수단</b>으로 보고'],
+['56c','E56','통신사와 유통망에 그 <b>책임</b>을 직접 묻고 있기 때문입니다.'],
+['57a','E57','정부는 보이스피싱 피해를 더 이상 <b>개인의 부주의 탓</b>으로 보지 않고,',1],
+['57b','E57','대포폰이 개통될 경우 <b>이동통신사의 관리 책임</b>을'],
+['57c','E57','<b>대폭 강화</b>하는 것을 핵심으로 하고 있습니다.'],
+['58a','E58','이에 따라 알뜰폰사를 포함한 모든 이동통신사는',1],
+['58b','E58','대리점·판매점의 <b>개통 이상 징후</b>를 지속적으로 모니터링하고,'],
+['58c','E58','이상 징후를 발견하면 <b>과학기술정보통신부</b>에 신고해야 합니다.'],
+['58d','E58','관리 소홀로 불법 개통이 다수 발생하면',1],
+['58e','E58','해당 통신사에는 <b>등록취소</b>나 <b>영업정지</b> 등 강력한 제재가 부과됩니다.'],
+['59a','E59','통신사가 부정개통에 상당한 과실이 있으면',1],
+['59b','E59','<b>시정명령 없이 바로 영업정지</b> 등의 제재를 받게 되고,'],
+['59c','E59','부정개통에 가담한 유통망에 대해서는'],
+['59d','E59','<b>대리점 계약해지</b>, <b>판매점 등록 말소</b>까지 요구할 수 있게 됩니다.'],
+['60a','E60','즉, 회원 한 분의 부정개통이',1],
+['60b','E60','<b>앤텔레콤 전체의 영업정지</b>로 이어질 수 있고,'],
+['60c','E60','그 피해는 함께 영업하는 <b>모든 회원님</b>께 고스란히 돌아갑니다.'],
+['60d','E60','앤텔레콤이 부정개통에 <b>무관용 원칙</b>으로 대응할 수밖에 없는'],
+['60e','E60','이유가 바로 여기에 있습니다.'],
+['61a','E61','앤텔레콤 역시 이러한 정부 기준에 따라',1],
+['61b','E61','<b>원스트라이크 아웃</b>을 적용합니다.'],
+['61c','E61','단 한 건이라도 부정개통에 가담하거나'],
+['61d','E61','본인확인·해피콜 절차를 위반한 사실이 확인되면,'],
+['61e','E61','<b>사전 경고 없이 즉시</b> 개통 전산 차단과 계약 해지 등'],
+['61f','E61','<b>최고 수준의 제재</b>가 적용됩니다.'],
+['62a','E62','따라서 앤텔레콤의 개통 처리 지침을 소홀히 하거나 위반할 경우,',1],
+['62b','E62','<b>개통 관련 전산 차단</b> 및 <b>회원 제재</b> 등'],
+['62c','E62','엄중한 불이익이 발생할 수 있으니 각별히 주의해야 합니다.'],
+['63a','E63','특히 비대면 개통 절차 위반, 명의도용, 불법 스팸, 보이스피싱 등',1],
+['63b','E63','<b>부정개통</b>이 발생하거나 의심되는 경우에는'],
+['63c','E63','해당 개통과 관련된 모든 번호의'],
+['63d','E63','<b>이용 정지</b> 또는 <b>직권 해지</b> 조치가 취해지며,'],
+['63e','E63','<b>영업 전산 이용 차단</b> 및 <b>회원 자격 제한</b> 등의'],
+['63f','E63','강력한 제재가 적용될 수 있습니다.'],
+['64a','E64','문제가 완전히 해결될 때까지 <b>정상적인 영업 활동이 불가능</b>하며,',1],
+['64b','E64','위반 사안의 경중에 따라 최종적으로 <b>계약이 해지</b>될 수 있음을'],
+['64c','E64','항상 유의해야 합니다.'],
+['65a','E65','앤텔레콤은 모든 개통을 <b>상시 모니터링</b>하고 있습니다.',1],
+['65b','E65','<b>개통동의서</b>와 <b>녹취</b> 등 확인 기록은 꼼꼼히 보관해 주시기 바랍니다.'],
+['66a','E66','또한 관련 법령을 위반할 경우',1],
+['66b','E66','모든 <b>민·형사상 법적 책임</b>은 위반자 본인에게 있으며,'],
+['66c','E66','이로 인해 회사나 고객에게 손해가 발생한 때에는'],
+['66d','E66','해당 손해에 대해 <b>지체 없이 배상</b>해야 하므로'],
+['66e','E66','각별한 주의가 필요합니다.'],
+['66f','E66','따라서 지금까지 안내해 드린 주의사항을 적극 준수하시는 것이',1],
+['66g','E66','곧 회원님을 보호하는 <b>가장 확실한 장치</b>입니다.'],
+['66h','E66','<b>반드시 준수</b>해 주시기 바랍니다.'],
+['67a','E67','마지막으로, 회원님이 꼭 기억하셔야 할',1],
+['67b','E67','현장 개통 <b>3대 핵심 주의사항</b>입니다.'],
+['68a','E68','1. N스마트는 간편인증·안면인증을 진행하더라도',1],
+['68b','E68',"반드시 명의자를 직접 만나 진행하는 '<b>대면 개통</b>'입니다."],
+['68c','E68','인증만으로 개통을 진행하는 행위는 <b>절대로 해서는 안됩니다.</b>'],
+['69a','E69','2. 멤버십 개통 시에는 회원님이 직접 명의자와 통화(해피콜)하여',1],
+['69b','E69','<b>가입 의사</b>와 <b>실사용 목적</b>을 확인하고'],
+['69c','E69','부정개통 주의사항 안내 내용을 반드시 <b>녹취</b>해야 합니다.'],
+['69d','E69','해피콜은 개통 전 <b>인증번호</b>뿐 아니라',1],
+['69e','E69','개통 후 <b>개통번호</b>로도 꼭 진행하여,'],
+['69f','E69','개통된 번호를 명의자 본인이 직접 사용하고 있는지 확인해 주세요.'],
+['69g','E69','개통된 유심이 타인 사용으로 의심되는 경우'],
+['69h','E69','즉시 <b>영업지원팀</b>으로 연락해 주세요.'],
+['70a','E70','3. <b>명의 대여</b>, <b>유심 타인 양도</b>, <b>목적이 불분명한 다회선 개통</b>은',1],
+['70b','E70','<b>100% 범죄</b>에 악용됩니다.'],
+['70c','E70','조금이라도 비정상적이거나 의심스러운 개통 요청은'],
+['70d','E70','<b>단호하게 제한</b>해 주세요.'],
+['71a','E71','작은 주의와 확인이 모여',1],
+['71b','E71','고객에게는 <b>깊은 신뢰</b>를,'],
+['71c','E71','회원님께는 <b>더 큰 성장의 기회</b>를 가져다줍니다.'],
+['72a','E72','언제나 최선을 다해 주시는 회원 여러분의 노고에 감사드리며,',1],
+['72b','E72','올바르고 안전한 개통 문화 속에서 더욱 번창하시기를 응원하겠습니다.'],
+['72c','E72','감사합니다.'],
+];
+const TL=build(RAW,2.6);
+window.SUBS=TL.subs; window.DURATION=+(TL.end+2.0).toFixed(2);
+const secs=[['56a','위반 시 제재'],['67a','핵심 주의사항 3가지'],['71a','마무리']];
+window.BADGE=secs.map(([k,sec],i)=>[i?S(k)-0.5:2.2,i<secs.length-1?S(secs[i+1][0])-0.5:S('72a')-0.6,'Ⅳ. 제재 및 정리',sec]);
+window.LOGO=[[0,S('72a')-0.6]];
+
+/* ---------- 배치 도우미 ---------- */
+const FC=(x,y,w,h,t,ic,bg,title,sub,o={})=>CD(x,y,w,h,`<div style="height:${h}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">${o.art||tile(ic,bg,o.ts||96)}<div style="font-size:${o.fs||31}px;font-weight:800;color:${o.red?'#D23C43':'#0B2D4B'};white-space:nowrap" ${o.tAttr||''}>${title}</div>${sub?`<div style="font-size:24px;font-weight:600;color:#6A7C8C;white-space:nowrap" ${o.sAttr||''}>${sub}</div>`:''}${o.extra||''}</div>${o.after||''}`,`data-in="${t}" data-a="pop"`,o.red?'border:3px solid #F2C6C9':'');
+const CX3=[130,770,1410], AX3=[610,1250];
+const ROW3=(y,h,cs,ats,cols=['#1268B0','#1268B0'])=>cs.map((c,i)=>FC(CX3[i],y,380,h,...c)).join('')+ats.map((t,i)=>t==null?'':ARW(AX3[i],y+h/2-20,cols[i],t,60)).join('');
+const ROW2=(y,h,cs,at,col='#1268B0')=>FC(260,y,560,h,...cs[0])+FC(1100,y,560,h,...cs[1])+(at==null?'':ARW(920,y+h/2-20,col,at,80));
+const SP=w=>`<div style="width:${w}px;flex:none"></div>`;
+const AR=(col,t)=>`${SP(100)}<div style="flex:none" data-in="${t}" data-a="wipe" data-d="0.5"><svg width="60" height="40" viewBox="0 0 60 40"><path d="M4 20H42" stroke="${col}" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/><path d="M36 8 52 20 36 32" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${SP(100)}`;
+const BX=(w,h,inner,attr='',st='')=>`<div class="stp" style="position:relative;width:${w}px;height:${h}px;flex:none;${st}" ${attr}>${inner}</div>`;
+const T=(txt,fs=30,col='#0B2D4B',attr='')=>`<div style="font-size:${fs}px;font-weight:800;color:${col};white-space:nowrap;line-height:1.25" ${attr}>${txt}</div>`;
+const SUB=(txt,attr='')=>`<div style="font-size:24px;font-weight:600;color:#6A7C8C;white-space:nowrap" ${attr}>${txt}</div>`;
+const FP=(txt,bg,t,o={})=>`<span class="fp" style="background:${bg};height:${o.h||58}px;font-size:${o.fs||29}px;${o.ns?'box-shadow:none;':''}" ${t!=null?`data-in="${t}" data-a="pop"`:''}>${o.ic?icon(o.ic,o.fs||29,'#fff',2.4):''}${txt}</span>`;
+const IMP=(y,h,head,inner,t,navy)=>B(190,y,`<div class="imp${navy?' navy':''}" style="width:1540px;height:${h}px"><div class="imp-hd">${icon(navy?'checkcircle':'alert',36,'#fff',2.4)}${head}</div>
+ <div class="B" style="left:0;top:78px;width:1530px;height:${h-88}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">${inner}</div></div>`,`data-in="${t}" data-a="pop"`);
+const ROWF=(html)=>`<div style="display:flex;align-items:center;justify-content:center">${html}</div>`;
+let H='';
+
+/* Q0 표지 */
+H+=`<section class="scene" data-s="0" data-e="2.7">
+<div class="title-bg" style="background:linear-gradient(160deg,#F5F9FC 0%,#E2EDF7 40%,#B9D3EA 72%,#8DB6DA 100%)"><svg width="1920" height="1080" viewBox="0 0 1920 1080">
+ <path d="M-40 420 C360 330 760 210 1220 120 S1820 -20 1980 -40 V-60 H-40Z" fill="rgba(255,255,255,.35)"/>
+ <path d="M-40 760 C420 640 880 470 1340 380 S1820 250 1980 230 V-40 H1500 C1100 160 600 330 -40 520Z" fill="rgba(255,255,255,.16)"/>
+ <path d="M-40 1120 C480 980 980 760 1440 640 S1860 520 1980 500 V1120Z" fill="rgba(16,111,177,.08)"/></svg></div>
+<div class="zoom" data-fit="0" style="--z:1.04;transform-origin:960px 540px">
+${C(960,436,`<div style="font-size:88px;font-weight:800;color:#0B3A63;letter-spacing:-0.025em;white-space:nowrap">Ⅳ. 제재 및 정리</div>`,'data-in="0.1"')}
+${C(960,530,`<div style="width:120px;height:6px;border-radius:3px;background:#1268B0"></div>`,'data-in="0.5" data-a="growx" data-d="0.6"')}
+${C(960,630,`<div style="display:flex;gap:16px"><span class="pchip" data-in="0.7">Ⅰ. 도입</span><span class="pchip" data-in="0.85">Ⅱ. 개통 기본 원칙</span><span class="pchip" data-in="1.0">Ⅲ. 개통 방식별 행동 수칙</span><span class="pchip on" data-in="1.15">Ⅳ. 제재 및 정리</span></div>`)}
+</div></section>`;
+
+/* Q1 엄격한 제재의 이유 (E56) */
+H+=`<section class="scene" ${SPAN('56a','57a')}><div class="zoom">
+${C(960,200,FP('엄격한 제재가 적용되는 이유','#0B3A63',null),`data-in="${S('56a')}" data-a="pop"`)}
+${ROW3(290,280,[[W('56b','정부'),'bank','#0B3A63','정부',''],[W('56b','대포폰'),'phone','#2E3440','대포폰 개통','보이스피싱 범죄의 핵심 수단'],[W('56c','통신사'),'building','#E0484E','통신사 · 유통망','',{red:1,extra:FP('책임','#E0484E',W('56c','책임'),{h:48,fs:25,ns:1})}]],[W('56b','대포폰')-0.3,W('56c','통신사')-0.3],['#1268B0','#E0484E'])}
+</div></section>`;
+
+/* Q2 개인 탓 → 이동통신사 관리 책임 대폭 강화 (E57) */
+H+=`<section class="scene" ${SPAN('57a','58a')}><div class="zoom">
+${ROW2(280,320,[[S('57a'),'user','#8A96A2','개인의 부주의 탓','',{after:`<div class="B" style="left:0;top:0;width:560px;height:320px;border-radius:28px;background:rgba(238,244,251,.55)" data-in="${W('57a','보지 않고')}" data-a="fade"></div>`,art:`<div style="position:relative">${tile('user','#8A96A2',96)}${XB(70,-14,W('57a','보지 않고'))}</div>`}],
+ [S('57b'),'building','#1268B0','이동통신사의 관리 책임','',{extra:FP('대폭 강화','#E0484E',W('57c','대폭'),{h:52,fs:27,ns:1,ic:'trend'})}]],S('57b')-0.3)}
+</div></section>`;
+
+/* Q3 모든 이동통신사: 이상 징후 모니터링 → 과기정통부 신고 (E58 앞) */
+H+=`<section class="scene" ${SPAN('58a','58d')}><div class="zoom">
+${C(960,200,FP('알뜰폰사를 포함한 모든 이동통신사','#0B3A63',null),`data-in="${S('58a')}" data-a="pop"`)}
+${ROW3(290,280,[[W('58b','대리점'),'store','#50A8E0','대리점·판매점','개통 이상 징후'],[W('58b','모니터링'),'eye','#1268B0','모니터링','지속적으로'],[W('58c','과학기술정보통신부'),'building','#0B3A63','과학기술정보통신부','이상 징후 발견 시 신고']],[W('58b','모니터링')-0.3,W('58c','과학기술정보통신부')-0.3])}
+</div></section>`;
+
+/* Q4 관리 소홀 → 해당 통신사 등록취소·영업정지 (E58 뒤) */
+H+=`<section class="scene" ${SPAN('58d','59a')}><div class="zoom">
+${ROW2(260,320,[[S('58d'),'alert','#E0484E','관리 소홀','불법 개통 다수 발생'],[S('58e'),'building','#E0484E','해당 통신사','',{red:1,extra:`<div style="display:flex;gap:12px">${FP('등록취소','#E0484E',W('58e','등록취소'),{h:50,fs:26,ns:1})}${FP('영업정지','#E0484E',W('58e','영업정지'),{h:50,fs:26,ns:1})}</div>`}]],S('58e')-0.3,'#E0484E')}
+${C(960,690,FP('강력한 제재','#0B3A63',W('58e','강력한'),{ic:'hammer'}))}
+</div></section>`;
+
+/* Q5 통신사·유통망 제재 (E59): 두 카드 나란히 */
+H+=`<section class="scene" ${SPAN('59a','60a')}><div class="zoom">
+${ROW2(220,460,[[S('59a'),'building','#0B3A63','통신사','상당한 과실',{fs:36,extra:`<div style="margin-top:14px">${FP('시정명령 없이 바로 영업정지','#E0484E',W('59b','시정명령'),{h:56,fs:28,ns:1})}</div>`}],
+ [S('59c'),'store','#1268B0','유통망','부정개통에 가담',{fs:36,extra:`<div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;align-items:center">${FP('대리점 계약해지','#0B3A63',W('59d','대리점'),{h:56,fs:28,ns:1})}${FP('판매점 등록 말소','#0B3A63',W('59d','판매점'),{h:56,fs:28,ns:1})}</div>`}]],null)}
+</div></section>`;
+
+/* Q6 회원 한 분 → 앤텔레콤 전체 영업정지 → 모든 회원님 피해 → 무관용 원칙 (E60) */
+H+=`<section class="scene" ${SPAN('60a','61a')}><div class="zoom">
+${ROW3(240,280,[[S('60a'),'user','#1268B0','회원 한 분','부정개통'],[W('60b','앤텔레콤'),'building','#E0484E','앤텔레콤 전체','영업정지',{red:1}],[W('60c','모든 회원님'),'users','#50A8E0','모든 회원님','피해']],[W('60b','앤텔레콤')-0.3,W('60c','모든 회원님')-0.3],['#E0484E','#E0484E'])}
+${C(960,650,FP('무관용 원칙','#E0484E',W('60d','무관용'),{h:78,fs:40,ic:'ban'}),`data-pulse="${W('60d','무관용')+0.8}"`)}
+</div></section>`;
+
+/* Q7 ★원스트라이크 아웃 (E61) */
+H+=`<section class="scene" ${SPAN('61a','62a')}><div class="zoom" data-fit="0" style="--z:1">
+${C(960,470,`<div class="card" style="width:620px;height:300px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">${tile('bank','#0B3A63',120)}${T('정부 기준',40)}</div>`,`data-in="${S('61a')}" data-a="pop" data-out="${S('61b')-0.2}"`)}
+${IMP(200,600,'원스트라이크 아웃',`
+ <span class="cond" style="height:62px;font-size:32px" data-in="${S('61c')}">${icon('alert',30,'#C8333A',2.4)}단 한 건이라도</span>
+ ${ROWF(`${BX(300,240,`${tile('alert','#E0484E',88)}${T('부정개통 가담',29)}`,`data-in="${W('61c','부정개통')}" data-a="pop"`)}${SP(30)}${BX(320,240,`${tile('call','#E0484E',88)}${T('본인확인·해피콜<br>절차 위반',27)}`,`data-in="${S('61d')}" data-a="pop"`)}${AR('#E0484E',S('61e')-0.3)}${BX(420,240,`${T('사전 경고 없이 즉시',31,'#D23C43')}<div style="display:flex;flex-direction:column;gap:12px;align-items:center">${FP('개통 전산 차단','#0B3A63',W('61e','개통 전산'),{h:50,fs:26,ns:1})}${FP('계약 해지','#0B3A63',W('61e','계약 해지'),{h:50,fs:26,ns:1})}</div>`,`data-in="${S('61e')}" data-a="pop"`,'border:3px solid #F2C6C9')}`)}
+ ${FP('최고 수준의 제재','#E0484E',S('61f'),{h:62,fs:31,ic:'hammer'})}`,S('61b'))}
+</div></section>`;
+
+/* Q8 지침 소홀·위반 → 전산 차단·회원 제재 → 엄중한 불이익 (E62) */
+H+=`<section class="scene" ${SPAN('62a','63a')}><div class="zoom">
+${ROW2(250,340,[[S('62a'),'doc','#1268B0','개통 처리 지침','',{extra:`<span class="cond" style="height:48px;font-size:25px">소홀히 하거나 위반</span>`}],[S('62b'),'','','엄중한 불이익','',{red:1,art:`<div style="display:flex;flex-direction:column;gap:12px;align-items:center">${FP('개통 관련 전산 차단','#0B3A63',null,{h:52,fs:27,ns:1})}${FP('회원 제재','#0B3A63',W('62b','회원 제재'),{h:52,fs:27,ns:1})}</div>`,tAttr:`data-in="${W('62c','엄중한')}"`,fs:36}]],S('62b')-0.3,'#E0484E')}
+${C(960,690,FP('각별히 주의','#E0484E',W('62c','각별히'),{ic:'alert'}))}
+</div></section>`;
+
+/* Q9 부정개통 유형 → 강력한 제재 (E63) */
+const CL=(txt,t)=>`<span class="cond" style="height:54px" data-in="${t}">${txt}</span>`;
+H+=`<section class="scene" ${SPAN('63a','64a')}><div class="zoom">
+${CD(260,200,560,520,`<div style="height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  ${CL('비대면 개통 절차 위반',S('63a'))}${CL('명의도용',W('63a','명의도용'))}${CL('불법 스팸',W('63a','불법 스팸'))}${CL('보이스피싱',W('63a','보이스피싱'))}
+  <div style="margin-top:14px">${FP('부정개통 발생 · 의심','#E0484E',S('63b'),{ns:1,ic:'alert'})}</div></div>`,`data-in="${S('63a')}" data-a="pop"`,'border:3px solid #F2C6C9')}
+${ARW(920,440,'#E0484E',W('63d','이용 정지')-0.3,80)}
+${CD(1100,200,560,520,`<div style="height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  ${FP('모든 번호 이용 정지','#0B3A63',null,{h:54,fs:28,ns:1})}${FP('직권 해지','#0B3A63',W('63d','직권 해지'),{h:54,fs:28,ns:1})}${FP('영업 전산 이용 차단','#0B3A63',W('63e','영업 전산'),{h:54,fs:28,ns:1})}${FP('회원 자격 제한','#0B3A63',W('63e','회원 자격'),{h:54,fs:28,ns:1})}
+  <div style="margin-top:14px">${FP('강력한 제재','#E0484E',S('63f'),{ns:1,ic:'hammer'})}</div></div>`,`data-in="${W('63d','이용 정지')}" data-a="pop"`)}
+</div></section>`;
+
+/* Q10 영업 활동 불가 → 계약 해지 (E64) */
+H+=`<section class="scene" ${SPAN('64a','65a')}><div class="zoom">
+${ROW2(270,300,[[S('64a'),'pause','#0B3A63','정상적인 영업 활동 불가','문제가 완전히 해결될 때까지'],[W('64b','계약이'),'doc','#E0484E','계약 해지','위반 사안의 경중에 따라 최종적으로',{red:1}]],W('64b','계약이')-0.3,'#E0484E')}
+${C(960,680,FP('항상 유의','#0B3A63',S('64c'),{ic:'alert'}))}
+</div></section>`;
+
+/* Q11 상시 모니터링 + 확인 기록 보관 (E65) */
+H+=`<section class="scene" ${SPAN('65a','66a')}><div class="zoom">
+${ROW2(270,340,[[S('65a'),'eye','#1268B0','상시 모니터링','모든 개통'],[S('65b'),'','','확인 기록 보관','꼼꼼히',{art:`<div style="display:flex;gap:40px">${NODE('clipcheck','#1268B0',96,'개통동의서',26)}<div data-in="${W('65b','녹취')}" data-a="pop">${NODE('mic','#0B3A63',96,'녹취',26)}</div></div>`,sAttr:`data-in="${W('65b','꼼꼼히')}"`}]],null)}
+</div></section>`;
+
+/* Q12 법령 위반 → 법적 책임·배상 (E66 앞) */
+H+=`<section class="scene" ${SPAN('66a','66f')}><div class="zoom">
+${ROW2(200,300,[[S('66a'),'scale','#0B3A63','관련 법령 위반',''],[S('66b'),'hammer','#E0484E','민·형사상 법적 책임','',{red:1,extra:FP('위반자 본인','#E0484E',W('66b','위반자'),{h:50,fs:26,ns:1})}]],S('66b')-0.3,'#E0484E')}
+${CD(260,540,1400,170,`<div style="height:170px;display:flex;align-items:center;justify-content:center">${tile('coins','#1268B0',84)}${SP(24)}${T('회사나 고객에게 손해 발생',31)}${AR('#E0484E',W('66d','지체')-0.3)}${FP('지체 없이 배상','#E0484E',W('66d','지체'),{ns:1})}</div>`,`data-in="${S('66c')}" data-a="pop"`)}
+</div></section>`;
+
+/* Q13 주의사항 준수 = 가장 확실한 장치 (E66 뒤) */
+H+=`<section class="scene" ${SPAN('66f','67a')}><div class="zoom">
+${C(960,200,T('주의사항 적극 준수',46,'#0B3A63'),`data-in="${S('66f')}" data-a="up"`)}
+${C(960,430,shieldSVG(250),`data-in="${W('66g','보호하는')}" data-a="pop"`)}
+${C(960,630,T('회원님을 보호하는 가장 확실한 장치',38,'#1268B0'),`data-in="${W('66g','가장 확실한')}" data-a="up"`)}
+${C(960,730,FP('반드시 준수','#E0484E',S('66h'),{h:66,fs:33,ic:'checkcircle'}))}
+</div></section>`;
+
+/* Q14 3대 핵심 주의사항 (E67) */
+const NC=(x,t,n,ic,bg)=>CD(x,330,380,300,`<div style="height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px"><span class="num" style="width:64px;height:64px;font-size:34px;background:${bg}">${n}</span>${tile(ic,bg,120)}</div>`,`data-in="${t}" data-a="pop"`);
+H+=`<section class="scene" ${SPAN('67a','68a')}><div class="zoom">
+${C(960,230,T('현장 개통 3대 핵심 주의사항',50,'#0B3A63'),`data-in="${W('67b','현장')}" data-a="up"`)}
+${NC(310,S('67a'),1,'users','#0B3A63')}${NC(770,S('67a')+0.5,2,'call','#1268B0')}${NC(1230,S('67a')+1.0,3,'ban','#E0484E')}
+</div></section>`;
+
+/* Q15 ★핵심 1 (E68) */
+H+=`<section class="scene" ${SPAN('68a','69a')}><div class="zoom">
+${IMP(190,600,'중요 · 핵심 주의사항 1',`
+ ${ROWF(`${BX(380,280,`${tile('phonelock','#1268B0',96)}${T('N스마트',34)}${SUB('간편인증·안면인증을 진행하더라도')}`,`data-in="${S('68a')}" data-a="pop"`)}${AR('#1268B0',S('68b')-0.3)}${BX(420,280,`<div style="display:flex;gap:20px;align-items:flex-end">${person({w:84,body:'#0B3A63'})}${person({w:84,body:'#50A8E0'})}</div>${T("'대면 개통'",36,'#0B3A63')}${FP('반드시','#E0484E',W('68b','반드시'),{h:46,fs:25,ns:1})}`,`data-in="${S('68b')}" data-a="pop"`,'border:3px solid #1268B0')}`)}
+ <div style="display:flex;align-items:center;gap:18px" data-in="${S('68c')}" data-a="pop"><span class="cond" style="height:66px;font-size:32px">${icon('ban',32,'#C8333A',2.4)}인증만으로 개통</span>${FP('절대로 해서는 안됩니다','#E0484E',null,{h:66,fs:32})}</div>`,S('68a'))}
+</div></section>`;
+
+/* Q16a 핵심 2 — 해피콜·녹취 (E69 앞) */
+H+=`<section class="scene" ${SPAN('69a','69d')}><div class="zoom">
+${IMP(220,520,'핵심 주의사항 2',`
+ ${ROWF(`${BX(300,280,`${tile('call','#1268B0',96)}${T('직접 통화(해피콜)',29)}${SUB('멤버십 개통')}`,`data-in="${S('69a')}" data-a="pop"`)}${AR('#1268B0',S('69b')-0.3)}${BX(340,280,`<div style="display:flex;flex-direction:column;gap:18px;text-align:left"><div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800;color:#0B2D4B">${CK(W('69b','가입 의사'),52)}가입 의사</div><div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800;color:#0B2D4B">${CK(W('69b','실사용 목적'),52)}실사용 목적</div></div>`,`data-in="${S('69b')}" data-a="pop"`)}${AR('#E0484E',W('69c','녹취')-0.4)}${BX(260,280,`${tile('mic','#E0484E',96)}${T('녹취',32)}${FP('반드시','#E0484E',W('69c','반드시'),{h:46,fs:25,ns:1})}`,`data-in="${W('69c','녹취')}" data-a="pop"`,'border-color:#F2C6C9')}`)}`,S('69a'),1)}
+</div></section>`;
+
+/* Q16b 핵심 2 — 인증번호·개통번호 해피콜, 타인 사용 의심 → 영업지원팀 (E69 뒤) */
+H+=`<section class="scene" ${SPAN('69d','70a')}><div class="zoom">
+${IMP(180,640,'핵심 주의사항 2',`
+ ${ROWF(`${BX(280,190,`${SUB('개통 전')}${FP('인증번호','#1268B0',null,{h:52,fs:27,ns:1,ic:'call'})}`,`data-in="${W('69d','인증번호')}" data-a="pop"`)}${SP(30)}${BX(280,190,`${SUB('개통 후')}${FP('개통번호','#0B3A63',null,{h:52,fs:27,ns:1,ic:'call'})}`,`data-in="${W('69e','개통번호')}" data-a="pop"`)}${AR('#1268B0',S('69f')-0.3)}${BX(380,190,`${tile('usercheck','#1268B0',80)}${T('명의자 본인 직접 사용 확인',27)}`,`data-in="${S('69f')}" data-a="pop"`)}`)}
+ <div style="width:1300px;height:2px;background:#E3EAF1" data-in="${S('69g')}" data-a="growx"></div>
+ ${ROWF(`<span class="cond" style="height:62px;font-size:30px" data-in="${S('69g')}">${icon('sim',30,'#C8333A',2.4)}개통된 유심 타인 사용 의심</span>${AR('#1268B0',S('69h')-0.3)}<div class="stp" style="position:relative;width:420px;height:160px;flex:none;flex-direction:row;gap:22px" data-in="${S('69h')}" data-a="pop">${tile('headset','#1268B0',84)}<div style="text-align:left"><div style="margin-bottom:6px">${FP('즉시','#E0484E',null,{h:40,fs:22,ns:1})}</div>${T('영업지원팀',40,'#0B3A63')}</div>${RING(420,160,22,W('69h','영업지원팀'))}</div>`)}`,S('69d'),1)}
+</div></section>`;
+
+/* Q17 핵심 3 (E70) */
+const R3=(t,ic,txt)=>BX(300,200,`${tile(ic,'#E0484E',84)}${T(txt,27)}`,`data-in="${t}" data-a="pop"`,'border-color:#F2C6C9');
+H+=`<section class="scene" ${SPAN('70a','71a')}><div class="zoom">
+${IMP(170,660,'핵심 주의사항 3',`
+ ${ROWF(`${R3(W('70a','명의 대여'),'idcard','명의 대여')}${SP(30)}${R3(W('70a','유심 타인 양도'),'sim','유심 타인 양도')}${SP(30)}${R3(W('70a','목적이 불분명한'),'phone','목적이 불분명한<br>다회선 개통')}`)}
+ <div class="stamp" style="font-size:52px;padding:8px 26px" data-in="${S('70b')}" data-a="stamp" data-d="0.45">100% 범죄에 악용</div>
+ ${ROWF(`<span class="cond" style="height:60px;font-size:28px;color:#3E4E5C;border-color:#D5E1EC;background:#F5F8FB" data-in="${S('70c')}">비정상적이거나 의심스러운 개통 요청</span>${AR('#E0484E',S('70d')-0.3)}${FP('단호하게 제한','#E0484E',S('70d'),{h:62,fs:31,ic:'ban'})}`)}`,S('70a'),1)}
+</div></section>`;
+
+/* Q18 작은 주의와 확인 → 신뢰·성장 (E71) */
+H+=`<section class="scene" ${SPAN('71a','72a')}><div class="zoom">
+${C(960,210,FP('작은 주의와 확인','#0B3A63',null,{h:64,fs:32,ic:'checkcircle'}),`data-in="${S('71a')}" data-a="pop"`)}
+${ROW2(300,320,[[W('71b','깊은 신뢰'),'heart','#E0484E','깊은 신뢰','고객'],[W('71c','더 큰'),'trend','#1268B0','더 큰 성장의 기회','회원님']],null)}
+</div></section>`;
+
+/* Q19 마무리 (E72) */
+H+=`<section class="scene" ${SPAN('72a',null)}><div class="zoom" data-fit="0" style="--z:1">
+${C(960,430,`<img src="assets/logo_ntelecom.png" style="width:340px;display:block">`,`data-in="${S('72a')}" data-a="pop"`)}
+${C(960,650,T('올바르고 안전한 개통 문화',46,'#0B3A63'),`data-in="${W('72b','올바르고')}" data-a="up"`)}
+</div></section>`;
+
+document.getElementById('scenes').innerHTML=H;
+</script>
+</body></html>

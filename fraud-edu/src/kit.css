@@ -34,3 +34,5 @@
 .mono{font-size:24px;font-weight:700;color:#C8333A}
 
 .hlb5{position:absolute;inset:0;border-radius:inherit;border:6px solid #1268B0;pointer-events:none}
+.imp.navy{border-color:#0B3A63;box-shadow:0 16px 40px rgba(9,62,102,.16)}
+.imp.navy .imp-hd{background:#0B3A63}
