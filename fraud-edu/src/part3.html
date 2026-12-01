@@ -148,19 +148,18 @@ ${C(960,690,`<span class="cond">${icon('alert',28,'#C8333A',2.4)}범죄 피해</
 </div></section>`;
 
 /* P1b 개통 방식 3가지 */
-const MC=(x,t,n,ic,bg,name,sub,dim,hl)=>CD(x,300,430,360,`
- <div class="B" style="left:0;width:430px;top:40px;text-align:center"><span class="num" style="display:inline-flex;width:52px;height:52px;font-size:28px;border-radius:14px;background:${bg}">${n}</span></div>
- <div class="B" style="left:150px;top:112px">${tile(ic,bg,130)}</div>
- <div class="B lab" style="left:0;width:430px;top:266px;font-size:34px">${name}</div>
- ${sub?`<div class="B" style="left:0;width:430px;top:312px;text-align:center;font-size:25px;font-weight:600;color:#6A7C8C">${sub}</div>`:''}
- ${dim?`<div class="B" style="left:0;top:0;width:430px;height:360px;border-radius:28px;background:rgba(238,244,251,.66)" data-in="${dim}" data-a="fade"></div>`:''}
- ${hl?`<div class="B" style="left:0;top:0;width:430px;height:360px;border-radius:28px;border:5px solid #0B3A63" data-in="${hl}" data-a="fade"></div>`:''}`,`data-in="${t}" data-a="pop"`);
+const MC=(x,t,n,ic,bg,name,sub,dim,hl)=>CD(x,300,430,290,`
+ <div class="B" style="left:0;width:430px;top:42px;text-align:center"><span class="num" style="display:inline-flex;width:52px;height:52px;font-size:28px;border-radius:14px;background:${bg}">${n}</span></div>
+ <div class="B" style="left:150px;top:116px">${tile(ic,bg,130)}</div>
+ ${dim?`<div class="B" style="left:0;top:0;width:430px;height:290px;border-radius:28px;background:rgba(238,244,251,.66)" data-in="${dim}" data-a="fade"></div>`:''}
+ ${hl?`<div class="B" style="left:0;top:0;width:430px;height:290px;border-radius:28px;border:5px solid #0B3A63;box-sizing:border-box" data-in="${hl}" data-a="fade"></div>`:''}`,`data-in="${t}" data-a="pop"`);
 const t1b=W('26b','개통 방식별');
 H+=`<section class="scene" ${SPAN('26b','27a')}><div class="zoom">
 ${C(960,200,`<span class="fp" style="background:#0B3A63;height:62px;font-size:31px">개통 방식별 행동 수칙</span>`,`data-in="${W('26b','행동 수칙')}" data-a="pop"`)}
-${MC(255,t1b,1,'users','#0B3A63','대면 개통','N스마트',0,S('26c'))}
-${MC(745,t1b+0.5,2,'monitor','#1268B0','멤버십 개통','온라인',S('26c'))}
-${MC(1235,t1b+1.0,3,'headset','#50A8E0','N플랫폼 개통','',S('26c'))}
+${MC(255,t1b,1,'users','#0B3A63','','',0,S('26c'))}
+${C(470,660,`<div class="lab" style="font-size:38px">대면 개통</div>`,`data-in="${W('26c','대면 개통')}" data-a="up"`)}
+${MC(745,t1b+0.5,2,'monitor','#1268B0','','',S('26c'))}
+${MC(1235,t1b+1.0,3,'headset','#50A8E0','','',S('26c'))}
 </div></section>`;
 
 /* P2 N스마트 = 대면 개통 전용. 오른쪽: 간편인증·안면인증 먼저 → 빈 사람·휴대폰 → 인증만으로 개통 → 금지 */
@@ -175,7 +174,7 @@ ${CD(1060,260,640,420,`<div class="B" style="left:0;width:640px;top:38px;display
 </div></section>`;
 
 /* P3 반드시 대면 → 서류 직접 작성·서명 */
-const CR=(txt,t)=>`<div style="display:flex;align-items:center;gap:20px;font-size:32px;font-weight:800;color:#0B2D4B">${CK(t,54)}${txt}</div>`;
+const CR=(txt,t)=>`<div style="display:flex;align-items:center;gap:20px;font-size:32px;font-weight:800;color:#0B2D4B" data-in="${t}">${CK(t,54)}${txt}</div>`;
 H+=`<section class="scene" ${SPAN('28a','29a')}><div class="zoom">
 ${CD(140,240,660,470,`<div class="B" style="left:0;width:660px;top:40px;display:flex;justify-content:center;gap:12px"><span class="fp" style="background:#E0484E;height:52px;font-size:27px;box-shadow:none">반드시</span><span class="wp" style="height:52px;font-size:27px">명의자 대면</span></div>
  <div class="B" style="left:150px;top:132px;display:flex;flex-direction:column;gap:20px">${CR('본인확인',W('28a','본인확인'))}${CR('가입의사확인',W('28a','가입의사확인'))}${CR('사용용도 확인',W('28b','사용용도'))}${CR('부정개통 주의사항 안내',W('28b','부정개통'))}</div>`,`data-in="${S('28a')}" data-a="pop"`)}
@@ -192,7 +191,7 @@ ${B(190,200,`<div class="imp" style="width:1540px;height:500px"><div class="imp-
  <div class="B" style="left:0;width:1530px;top:112px;display:flex;justify-content:center;gap:16px"><span class="cond" data-in="${W('29a','명의자 본인이')}">${icon('alert',26,'#C8333A',2.4)}명의자 본인이 아니거나</span><span class="cond" data-in="${W('29a','실제 사용')}">${icon('alert',26,'#C8333A',2.4)}실제 사용 용도가 불분명한 경우</span></div>
  ${ST(45,W('29b','보류'),'pause','#0B3A63','개통 진행<br>보류')}
  ${CHEV(465,306,W('29b','명확한'))}
- ${ST(605,W('29b','명확한'),'search','#1268B0','본인 확인 · 사용 용도<br>검증 먼저')}
+ ${ST(605,W('29b','명확한'),'search','#1268B0','명확한 본인 확인<br>사용 용도 검증')}
  ${CHEV(1025,306,W('29d','검증 불가'))}
  ${ST(1165,W('29d','검증 불가'),'ban','#E0484E','검증 불가 시<br>개통 제한')}</div>`,`data-in="${S('29a')}" data-a="pop"`)}
 </div></section>`;
@@ -225,7 +224,7 @@ ${B(190,190,`<div class="imp" style="width:1540px;height:540px"><div class="imp-
   <div class="stp" style="position:relative;width:260px;height:300px;flex:none">${phoneSVG({w:84,mode:'blank'})}<div class="t">시스템 인증</div><div class="ctr" style="left:130px;top:112px"><span class="mini" style="width:50px;height:50px;background:#1268B0">${icon('key',28,'#fff',2.2)}</span></div></div>
   ${SP(46)}<div style="width:76px;height:76px;border-radius:50%;background:#0B3A63;color:#fff;font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none" data-in="${W('32a','별개로')}" data-a="pop">+</div>${SP(46)}
   <div class="stp" style="position:relative;width:460px;height:360px;flex:none;border:3px solid #1268B0" data-in="${S('32b')}" data-a="pop">
-   <div style="display:flex;align-items:center;gap:14px">${tile('call','#1268B0',72)}<div style="text-align:left"><div style="font-size:34px;font-weight:800;color:#0B2D4B">회원 해피콜</div><div style="font-size:24px;font-weight:600;color:#6A7C8C">접수 후 직접 연락</div></div></div>
+   <div style="display:flex;align-items:center;gap:14px">${tile('call','#1268B0',72)}<div style="text-align:left"><div style="font-size:34px;font-weight:800;color:#0B2D4B" data-in="${W('32d','회원 해피콜')}">회원 해피콜</div><div style="font-size:24px;font-weight:600;color:#6A7C8C">접수 후 직접 연락</div></div></div>
    <div style="display:flex;flex-direction:column;gap:18px;text-align:left">${CR('본인 확인',W('32c','본인 확인'))}${CR('가입의사',W('32c','가입의사'))}${CR('사용 용도',W('32c','사용 용도'))}</div></div>
   ${SP(100)}<div style="flex:none" data-in="${W('32d','녹취')-0.6}" data-a="wipe" data-d="0.5"><svg width="70" height="40" viewBox="0 0 70 40"><path d="M4 20H52" stroke="#E0484E" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/><path d="M46 8 62 20 46 32" stroke="#E0484E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${SP(100)}
   <div class="stp" style="position:relative;width:260px;height:300px;flex:none;border-color:#F2C6C9" data-in="${W('32d','녹취')-0.2}" data-a="pop">${tile('mic','#E0484E',100)}<div class="t">통화 녹취</div><span class="fp" style="background:#E0484E;height:48px;font-size:25px;padding:0 20px;box-shadow:none" data-in="${W('32d','반드시')}" data-a="pop">반드시</span></div>
@@ -255,18 +254,19 @@ ${C(960,170,`<div style="display:flex;gap:14px"><span class="wp" data-in="${W('3
 ${C(240,470,PER({w:120,body:'#0B3A63'},'회원'),`data-in="${S('34a')}" data-a="pop"`)}
 ${C(1680,470,PER({w:120,body:'#50A8E0'},'명의자'),`data-in="${S('34a')}" data-a="pop"`)}
 <svg class="B" style="left:330px;top:440px" width="1260" height="20" data-in="${S('34a')}" data-a="fade"><path d="M6 10H1254" stroke="#9CC6E6" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/></svg>
-${C(960,450,tile('call','#1268B0',100),`data-in="${S('34a')}" data-a="pop" data-out="${S('34c')-0.3}"`)}
+${C(960,450,tile('call','#1268B0',100),`data-in="${S('34a')}" data-a="pop" data-out="${S('34d')-0.3}"`)}
+${C(960,580,`<span class="fp" style="background:#0B3A63;height:60px;font-size:30px">회원 해피콜 표준 스크립트</span>`,`data-in="${W('34c','회원 해피콜')}" data-a="pop" data-out="${S('34d')-0.3}"`)}
 ${B(450,250,`<div class="card" style="width:1020px;height:470px;border-radius:28px;overflow:hidden"><div style="height:76px;background:#0B3A63;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:31px;font-weight:800">${icon('call',30,'#fff',2.2)}회원 해피콜 표준 스크립트</div>
- <div style="padding:28px 0 0;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;gap:18px">${QL.map(([q,l],i)=>`<div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#0B2D4B" data-in="${(S('34c')+0.4+i*0.35).toFixed(2)}"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:40px;border-radius:20px;background:#0B3A63;color:#fff;font-size:23px;font-weight:800">${q}</span>${l}</div>`).join('')}</div></div>
- <div class="B" style="left:0;width:1020px;top:404px;text-align:center" data-in="${W('34d','본인 여부')}" data-a="pop"><span class="fp" style="background:#1268B0;height:50px;font-size:25px;box-shadow:none">${icon('checkcircle',28,'#fff',2.4)}본인 여부 · 사기 피해 가능성 체크</span></div></div>`,`data-in="${S('34c')-0.2}" data-a="pop"`)}
+ <div style="padding:28px 0 0;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;gap:18px">${QL.map(([q,l],i)=>`<div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#0B2D4B" data-in="${(S('34d')+i*0.3).toFixed(2)}"><span class="num" style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:40px;border-radius:20px;background:#0B3A63;color:#fff;font-size:23px;font-weight:800">${q}</span>${l}</div>`).join('')}</div></div>
+ <div class="B" style="left:0;width:1020px;top:404px;text-align:center" data-in="${W('34e','체크')}" data-a="pop"><span class="fp" style="background:#1268B0;height:50px;font-size:25px;box-shadow:none">${icon('checkcircle',28,'#fff',2.4)}본인 여부 · 사기 피해 가능성 체크</span></div></div>`,`data-in="${S('34d')-0.1}" data-a="pop"`)}
 </div></section>`;
 
 /* P10 인증번호 + 개통번호 양쪽 통화 (E35). 화면 좌표 직접 배치, 가운데 대칭
    위: 번호 카드 2장(인증번호→명의자 / 개통번호→누가 받을지 모르는 사람) · 아래: 부정개통 방식(명의만 빌려주고 → 유심 → 업자) */
 const QP=`<div style="position:relative">${person({w:80,body:'#AEBBC7',hair:'#AEBBC7',skin:'#DCE3EA'})}<div style="position:absolute;right:-16px;top:-10px;width:42px;height:42px;border-radius:50%;background:#0B3A63;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center">?</div></div>`;
 const FLOW=(art,lab,col,attr)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:10px" ${attr}><div style="height:92px;display:flex;align-items:flex-end">${art}</div><span style="font-size:24px;font-weight:800;color:${col};white-space:nowrap">${lab}</span></div>`;
-const NUMC=(x,t,bg,num,sub,target,tLine,lineTxt,tRes,res,resStyle)=>CD(x,170,690,390,`
- <div class="B" style="left:0;width:690px;top:30px;display:flex;justify-content:center;align-items:center;gap:18px">${tile('call',bg,72)}<div><div style="font-size:36px;font-weight:800;color:#0B2D4B;line-height:1.15">${num}</div><div style="font-size:24px;font-weight:600;color:#6A7C8C">${sub}</div></div></div>
+const NUMC=(x,t,bg,num,sub,target,tLine,lineTxt,tRes,res,resStyle,tSub)=>CD(x,170,690,390,`
+ <div class="B" style="left:0;width:690px;top:30px;display:flex;justify-content:center;align-items:center;gap:18px">${tile('call',bg,72)}<div><div style="font-size:36px;font-weight:800;color:#0B2D4B;line-height:1.15">${num}</div><div style="font-size:24px;font-weight:600;color:#6A7C8C" ${tSub?`data-in="${tSub}"`:''}>${sub}</div></div></div>
  <div class="B" style="left:0;width:690px;top:122px;height:130px;display:flex;justify-content:center;align-items:flex-end;gap:0">
    <div style="width:110px;display:flex;justify-content:center">${person({w:80,body:'#0B3A63'})}</div>
    <div style="position:relative;width:250px;height:130px"><svg class="B" style="left:10px;top:80px" width="230" height="20" data-in="${tLine}" data-a="wipe" data-d="0.6"><path d="M6 10H224" stroke="${bg}" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/></svg>
@@ -275,7 +275,7 @@ const NUMC=(x,t,bg,num,sub,target,tLine,lineTxt,tRes,res,resStyle)=>CD(x,170,690
  <div class="B" style="left:0;width:690px;top:288px;text-align:center" data-in="${tRes}" data-a="pop"><span class="cond" style="${resStyle}">${res}</span></div>`,`data-in="${t}" data-a="pop"`);
 H+=`<section class="scene" ${SPAN('35a','36a')}><div class="zoom" data-fit="0" style="--z:1">
 ${NUMC(245,S('35a'),'#1268B0','인증번호','명의자의 인증번호',person({w:80,body:'#50A8E0'}),S('35e'),'명의자 본인이 전화를 받아',S('35f'),`${icon('x',24,'#8A99A6',2.6)}문제가 드러나지 않습니다`,'color:#55687A;border-color:#D5E1EC;background:#F5F8FB')}
-${NUMC(985,S('35b'),'#0B3A63','개통번호','실제 개통된 번호',QP,S('35g'),'실제 개통된 번호로 통화',W('35h','누가'),`${icon('search',26,'#fff',2.4)}유심을 누가 사용하고 있는지 확인`,'color:#fff;border-color:#1268B0;background:#1268B0')}
+${NUMC(985,S('35b'),'#0B3A63','개통번호','실제 개통된 번호',QP,S('35g'),'실제 개통된 번호로 통화',W('35h','누가'),`${icon('search',26,'#fff',2.4)}유심을 누가 사용하고 있는지 확인`,'color:#fff;border-color:#1268B0;background:#1268B0',S('35g'))}
 ${CD(245,600,1430,190,`<div style="height:190px;display:flex;align-items:center;justify-content:center;gap:40px">
   <span class="cond">${icon('alert',26,'#C8333A',2.4)}부정개통의 대부분</span>
   ${FLOW(person({w:66,body:'#50A8E0'}),'명의만 빌려주고','#0B2D4B','')}
@@ -294,10 +294,11 @@ ${C(230,480,PER({w:120,body:'#0B3A63'},'회원',`<span class="mono">● 녹취</
 ${C(1690,480,PER({w:120,body:'#50A8E0'},right),`data-in="${S(introKey)}" data-a="pop"`)}
 ${intro}`;
   const ts=items.map(it=>S(it[1]));
-  tabs.forEach((tb,i)=>{const on=ts[i],off=ts[i+1];
-    h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab" style="position:relative">${tb}</span>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
-    h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab on">${tb}</span>`,`data-in="${on}" data-a="fade" data-d="0.3" ${off?`data-out="${off-0.1}"`:''}`);
-    if(off)h+=C(960-((tabs.length-1)*130)/2+i*130,232,`<span class="tab done">${icon('check',20,'#1268B0',3)}${tb}</span>`,`data-in="${off}" data-a="fade" data-d="0.3"`);});
+  const kfTab=i=>{const pts=[];for(let k=i;k<tabs.length;k++){const tk=ts[k]-0.3,x=(-k*65+i*130).toFixed(1);if(k>i)pts.push(`${(tk-0.01).toFixed(2)},${(-(k-1)*65+i*130).toFixed(1)},0,1`);pts.push(`${(tk+0.35).toFixed(2)},${x},0,1`)}return pts.join(';')};
+  tabs.forEach((tb,i)=>{const on=ts[i],off=ts[i+1];const kf=`data-kf="${kfTab(i)}"`;
+    h+=C(960,232,`<span class="tab" style="position:relative">${tb}</span>`,`data-in="${on-0.3}" data-a="fade" ${kf}`);
+    h+=C(960,232,`<span class="tab on">${tb}</span>`,`data-in="${on}" data-a="fade" data-d="0.3" ${off?`data-out="${off-0.1}"`:''} ${kf}`);
+    if(off)h+=C(960,232,`<span class="tab done">${icon('check',20,'#1268B0',3)}${tb}</span>`,`data-in="${off}" data-a="fade" data-d="0.3" ${kf}`);});
   h+=B(430,280,`<div class="card" style="position:relative;width:1060px;height:520px;border-radius:28px">${items.map((it,i)=>{const nx=items[i+1];return `<div class="scr" data-in="${S(it[1])}" data-a="fade" data-d="0.35" ${nx?`data-out="${S(nx[1])-0.35}"`:''}><div class="scr-in">${it[3]}</div></div>`}).join('')}</div>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
   return h+`</div></section>`;};
 const L=(k,html)=>`<div data-in="${S(k)}" data-a="fade" data-d="0.3">${html}</div>`;
@@ -314,7 +315,7 @@ H+=DLG(SPAN('37a','44a'),'개통 전 해피콜 · 인증번호','#1268B0',['인�
  [0,'37a',0,`<span class="tg">인사</span>${L('37a','안녕하세요, 앤텔레콤입니다. <b>OOO 고객님</b> 맞으십니까?')}${L('37b','신청하신 <b>본인 확인</b> 및 <b>가입 의사</b> 확인차 연락드렸습니다.')}${L('37c','잠시 통화 가능하십니까?')}`],
  [1,'38a',0,`<span class="tg">Q1 · 본인 확인</span>${L('38a','고객님의 정확한 본인 확인을 위해,')}${L('38b','<b>성함</b>과 <b>생년월일</b>을 말씀해 주시겠습니까?')}`],
  [2,'39a',0,`<span class="tg">Q2 · 가입 의사 확인</span>${L('39a','이번에 신청하신<br><b>요금제 명칭</b>(또는 월 요금)이 어떻게 되십니까?')}`],
- [3,'40a',0,`<span class="tg">Q3 · 유심 확인</span><div style="font-size:24px;color:#6A7C8C;margin:-6px 0 6px">멤버십 직접 접수 시</div>${L('40a','개통 신청 페이지에 입력하신<br><b>유심 카드의 일련번호</b>를')}${L('40b','다시 한번 확인해 주시겠습니까?')}`],
+ [3,'40a',0,`<span class="tg">Q3 · 유심 확인</span><div class="tgsub" style="font-size:24px;color:#6A7C8C;margin:-6px 0 6px">멤버십 직접 접수 시</div>${L('40a','개통 신청 페이지에 입력하신<br><b>유심 카드의 일련번호</b>를')}${L('40b','다시 한번 확인해 주시겠습니까?')}`],
  [4,'41a',0,`<div style="font-size:28px;line-height:1.55"><span class="tg">Q4 · 실사용 목적 및 법적 고지</span>${L('41a','앤텔레콤은 <b>본인 실사용 목적</b>으로만 개통이 가능합니다.')}${L('41b','만약 현금 등 대가로 이 회선을 타인에게 대여하거나')}${L('41c','판매할 경우 명백한 <i>형사처벌</i> 대상으로,')}${L('41d','<i>1년 이하의 징역</i> 또는 <i>5천만 원 이하의 벌금</i>이 부과될 수 있으며')}${L('41e','모든 <b>민형사상 책임</b>은 명의자 본인에게 있습니다.')}${L('41f','고객님이 직접 사용할 목적이 맞으십니까?')}</div>`],
  [5,'42a',0,`<div style="font-size:26px;line-height:1.5"><span class="tg">Q5 · 대출·취업·결합할인 사기 피해 예방 안내</span>${L('42a','최근 비대면 개통을 악용한 사기 피해가 늘고 있어 안내해 드립니다.')}${L('42b',"<b>'대출 심사 조건'</b>, <b>'신용등급 상향'</b>,")}${L('42c',"<b>'타이핑 알바 등 취업 알선'</b>, <b>'인터넷 결합 할인'</b>을 이유로")}${L('42d','휴대폰 개통을 요구하거나,')}${L('42e','개통 사실을 비밀로 하라고 하는 경우는 <i>100% 사기</i>입니다.')}${L('42f','이런 요구에 응하시면 나중에 큰 금전적 피해를 입으실 수 있습니다.')}${L('42g','혹시 이와 같은 제안을 받으신 적은 없으시고,')}${L('42h','고객님께서 직접 사용하시는 것이 맞으십니까?')}</div>`],
  [6,'43a',0,`<span class="tg" style="background:#E0484E">처벌 고지</span>${L('43a','전기통신사업법에 따라<br>타인의 통신 제공용으로 개통 시')}${L('43b','<i>5천만 원 이하의 벌금</i> 또는 <i>1년 이하의 징역</i>에<br>처해질 수 있습니다.')}`]],'37a','');
@@ -355,15 +356,15 @@ ${CASE(480,W('50b','부정개통 사례'),1,'chat','#50A8E0','SNS 소액대출 �
 </div></section>`;
 
 /* P17·P18 사례: 위에서 아래로 — 사례 번호 → 매체 칩 → 같은 크기 카드 3장(380×220, 화살표 양쪽 100px) */
-const FB=(x,y,t,ic,bg,l1,l2,red)=>CD(x,y,380,220,`<div class="B" style="left:145px;top:30px">${tile(ic,bg,90)}</div>
+const FB=(x,y,t,ic,bg,l1,l2,red,t2)=>CD(x,y,380,220,`<div class="B" style="left:145px;top:30px">${tile(ic,bg,90)}</div>
  <div class="B" style="left:0;width:380px;top:136px;text-align:center;font-size:30px;font-weight:800;color:${red?'#D23C43':'#0B2D4B'};white-space:nowrap">${l1}</div>
- ${l2?`<div class="B" style="left:0;width:380px;top:180px;text-align:center;font-size:23px;font-weight:600;color:#6A7C8C;white-space:nowrap">${l2}</div>`:''}`,`data-in="${t}" data-a="pop"`,red?'border:3px solid #F2C6C9':'');
+ ${l2?`<div class="B" style="left:0;width:380px;top:180px;text-align:center;font-size:23px;font-weight:600;color:#6A7C8C;white-space:nowrap" ${t2?`data-in="${t2}"`:''}>${l2}</div>`:''}`,`data-in="${t}" data-a="pop"`,red?'border:3px solid #F2C6C9':'');
 const CX=[130,770,1410], AX=[610,1250];
 const ROW=(y,c,a)=>FB(CX[0],y,...c[0])+ARW(AX[0],y+90,'#1268B0',a[0],60)+FB(CX[1],y,...c[1])+ARW(AX[1],y+90,'#E0484E',a[1],60)+FB(CX[2],y,...c[2]);
 H+=`<section class="scene" ${SPAN('51a','52a')}><div class="zoom">
 ${C(960,150,`<span class="fp" style="background:#0B3A63;height:58px;font-size:30px">사례 1</span>`,`data-in="${S('51a')}" data-a="pop"`)}
 ${C(960,232,`<div style="display:flex;gap:12px">${['인스타그램','틱톡','페이스북'].map(x=>`<span class="wp" style="height:52px;font-size:26px" data-in="${W('51a',x)}">${x}</span>`).join('')}</div>`)}
-${ROW(300,[[W('51a','SNS'),'chat','#50A8E0','SNS 소액대출 광고','대출 상담'],[W('51c','간편인증'),'phonelock','#1268B0','간편인증 요구','대출 심사 · 신용도 조회 명목'],[W('51c','개통'),'doc','#E0484E','개통','',1]],[W('51c','대출 심사')-0.3,W('51c','개통')-0.3])}
+${ROW(300,[[W('51a','SNS'),'chat','#50A8E0','SNS 소액대출 광고','대출 상담',0,S('51b')],[W('51c','간편인증'),'phonelock','#1268B0','간편인증 요구','대출 심사 · 신용도 조회 명목'],[W('51c','개통'),'doc','#E0484E','개통','',1]],[W('51c','대출 심사')-0.3,W('51c','개통')-0.3])}
 ${CD(330,580,1260,130,`<div style="height:130px;display:flex;align-items:center;justify-content:center;gap:30px"><span class="wp" style="height:60px;font-size:28px"><span class="mini" style="width:40px;height:40px;border-radius:10px;background:#1268B0">${icon('chat',24,'#fff',2.2)}</span>해피콜 답변 스크립트 문자</span>${icon('arrowR',40,'#E0484E',2.8)}<span class="fp" style="background:#E0484E;height:60px;font-size:28px" data-in="${W('51e','그대로')}" data-a="pop">그대로 응답 유도</span></div>`,`data-in="${S('51d')}" data-a="pop"`)}
 </div></section>`;
 
@@ -390,7 +391,7 @@ ${B(190,160,`<div class="imp" style="width:1540px;height:570px"><div class="imp-
 
 /* P21 의심스러운 개통 접수 → 즉시 영업관리팀 문의 (이름이 들릴 때 테두리) */
 H+=`<section class="scene" ${SPAN('55a',null)}><div class="zoom">
-${CD(220,250,560,430,`<div style="height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${tile('search','#E0484E',130)}<div style="font-size:36px;font-weight:800;color:#D23C43">의심스러운 개통 접수</div><div style="font-size:25px;font-weight:600;color:#6A7C8C">앞서 말씀드린 사례와 유사</div></div>`,`data-in="${S('55a')}" data-a="pop"`,'border:3px solid #F2C6C9')}
+${CD(220,250,560,430,`<div style="height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${tile('search','#E0484E',130)}<div style="font-size:36px;font-weight:800;color:#D23C43" data-in="${S('55b')}">의심스러운 개통 접수</div><div style="font-size:25px;font-weight:600;color:#6A7C8C">앞서 말씀드린 사례와 유사</div></div>`,`data-in="${S('55a')}" data-a="pop"`,'border:3px solid #F2C6C9')}
 ${ARW(880,445,'#1268B0',S('55c')-0.3,130)}
 ${CD(1110,250,560,430,`<div style="height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px"><span class="fp" style="background:#E0484E;height:50px;font-size:26px;box-shadow:none" data-in="${W('55c','즉시')}" data-a="pop">즉시</span>${tile('headset','#1268B0',140)}<div style="font-size:46px;font-weight:800;color:#0B3A63">영업관리팀 문의</div></div>
   ${RING(560,430,28,W('55c','영업관리팀'))}`,`data-in="${S('55c')}" data-a="pop"`)}

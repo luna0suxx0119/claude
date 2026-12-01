@@ -57,6 +57,9 @@ async function check(browser) {
   let inner = 0;
   for (const t of ends) { const iss = await page.evaluate(t => window.__checkInner(t), t); for (const i of iss) { console.log(`카드 정렬 | ${t.toFixed(1)}s | ${i}`); inner++; } }
   console.log(inner ? `카드 안 정렬 ${inner}건` : '카드 안 정렬 문제 없음');
+  const ord = await page.evaluate(() => window.__checkOrder());
+  for (const o of ord) console.log(`순서 | 화면 ${o.t}s 「${o.label}」 → '${o.word}' 자막은 ${o.spoken}s`);
+  console.log(ord.length ? `등장 순서 ${ord.length}건` : '등장 순서 문제 없음(자막보다 먼저 나오는 글자 없음)');
 }
 
 function ffmpegChunk(file, fps) {

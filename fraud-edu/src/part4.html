@@ -89,10 +89,10 @@ const RAW=[
 ['72c','E72','감사합니다.'],
 ];
 const TL=build(RAW,2.6);
-window.SUBS=TL.subs; window.DURATION=+(TL.end+2.0).toFixed(2);
+window.SUBS=TL.subs.filter(x=>x[2]!=='감사합니다.'); window.SUBS_HIDDEN=TL.subs.filter(x=>x[2]==='감사합니다.'); window.DURATION=+(TL.end+2.6).toFixed(2);
 const secs=[['56a','위반 시 제재'],['67a','핵심 주의사항 3가지'],['71a','마무리']];
-window.BADGE=secs.map(([k,sec],i)=>[i?S(k)-0.5:2.2,i<secs.length-1?S(secs[i+1][0])-0.5:S('72a')-0.6,'Ⅳ. 제재 및 정리',sec]);
-window.LOGO=[[0,S('72a')-0.6]];
+window.BADGE=secs.map(([k,sec],i)=>[i?S(k)-0.5:2.2,i<secs.length-1?S(secs[i+1][0])-0.5:S('72c')-0.5,'Ⅳ. 제재 및 정리',sec]);
+window.LOGO=[[0,S('72c')-0.5]];
 
 /* ---------- 배치 도우미 ---------- */
 const FC=(x,y,w,h,t,ic,bg,title,sub,o={})=>CD(x,y,w,h,`<div style="height:${h}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">${o.art||tile(ic,bg,o.ts||96)}<div style="font-size:${o.fs||31}px;font-weight:800;color:${o.red?'#D23C43':'#0B2D4B'};white-space:nowrap" ${o.tAttr||''}>${title}</div>${sub?`<div style="font-size:24px;font-weight:600;color:#6A7C8C;white-space:nowrap" ${o.sAttr||''}>${sub}</div>`:''}${o.extra||''}</div>${o.after||''}`,`data-in="${t}" data-a="pop"`,o.red?'border:3px solid #F2C6C9':'');
@@ -253,10 +253,18 @@ ${C(960,210,FP('작은 주의와 확인','#0B3A63',null,{h:64,fs:32,ic:'checkcir
 ${ROW2(300,320,[[W('71b','깊은 신뢰'),'heart','#E0484E','깊은 신뢰','고객'],[W('71c','더 큰'),'trend','#1268B0','더 큰 성장의 기회','회원님']],null)}
 </div></section>`;
 
-/* Q19 마무리 (E72) */
-H+=`<section class="scene" ${SPAN('72a',null)}><div class="zoom" data-fit="0" style="--z:1">
-${C(960,430,`<img src="assets/logo_ntelecom.png" style="width:340px;display:block">`,`data-in="${S('72a')}" data-a="pop"`)}
-${C(960,650,T('올바르고 안전한 개통 문화',46,'#0B3A63'),`data-in="${W('72b','올바르고')}" data-a="up"`)}
+/* Q19 노고에 감사 · 번창 응원 (E72 앞): 왼쪽 카드는 처음 가운데 → 오른쪽 카드가 나올 때 왼쪽으로 */
+const L72=[S('72a'),'','','회원 여러분','노고에 감사',{art:`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div data-in="${W('72a','노고')}" data-a="pop">${tile('heart','#E0484E',52)}</div><div style="display:flex;align-items:flex-end;gap:4px">${person({w:64,body:'#1268B0'})}${person({w:78,body:'#0B3A63'})}${person({w:64,body:'#50A8E0'})}</div></div>`,sAttr:`data-in="${W('72a','노고')}"`}];
+const R72=[S('72b'),'shield','#1268B0','올바르고 안전한 개통 문화','더욱 번창 응원',{sAttr:`data-in="${W('72b','번창')}"`,extra:`<div data-in="${W('72b','번창')}" data-a="pop">${icon('trend',40,'#1268B0',2.6)}</div>`}];
+H+=`<section class="scene" ${SPAN('72a','72c')}><div class="zoom">
+<div class="B" style="left:0;top:0" data-kf="${S('72a')},420,0,1;${S('72b')-0.5},420,0,1;${S('72b')+0.1},0,0,1">${FC(260,270,560,340,...L72)}</div>
+${FC(1100,270,560,340,...R72)}
+</div></section>`;
+
+/* Q20 감사합니다 — 자막 없이 가운데 로고 + 감사합니다 */
+H+=`<section class="scene" ${SPAN('72c',null)}><div class="zoom" data-fit="0" style="--z:1">
+${C(960,430,`<img src="assets/logo_ntelecom.png" style="width:360px;display:block">`,`data-in="${S('72c')-0.2}" data-a="pop"`)}
+${C(960,670,T('감사합니다',72,'#0B3A63'),`data-in="${S('72c')+0.3}" data-a="up" data-d="0.7"`)}
 </div></section>`;
 
 document.getElementById('scenes').innerHTML=H;

@@ -192,7 +192,7 @@ function checkFrame(t){
 }
 window.__texts=function(){const out=[];const w=document.createTreeWalker(document.getElementById('scenes'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t)}
   const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push((el.closest('.bub')?'[말풍선] ':'')+own)});
-  return {subs:(window.SUBS||[]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
+  return {subs:[...(window.SUBS||[]),...(window.SUBS_HIDDEN||[])].sort((a,b)=>a[0]-b[0]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
 /* 빈 화면·빈 박스 검사: 자막이 보이는데 내용이 없거나, 보이는 카드 안에 보이는 내용이 없으면 보고 */
 function effOp(el){let op=1,n=el;while(n&&n.id!=='stage'){const cs=getComputedStyle(n);if(cs.visibility==='hidden')return 0;op*=parseFloat(cs.opacity);n=n.parentElement}return op}
 function isLeaf(el){return el.tagName==='svg'||el.tagName==='IMG'||[...el.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())}
@@ -211,13 +211,26 @@ window.__checkInner=function(t){seek(t);const out=[];
     const hd=c.querySelector('.imp-hd');const top0=hd?hd.getBoundingClientRect().bottom:cr.top;
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
     const add=r=>{if(r.width<2||r.height<2)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)};
-    c.querySelectorAll('*').forEach(el=>{if(el.closest('.imp-hd')||el.closest('.ring'))return;if(effOp(el)<0.5)return;
-      if(el.tagName==='svg'||el.tagName==='IMG'||el.classList.contains('tile')||el.classList.contains('stp')||el.classList.contains('cond')||el.classList.contains('wp')||el.classList.contains('fp')||el.classList.contains('cbx')||el.classList.contains('mini')||el.classList.contains('tag')){add(el.getBoundingClientRect());return}
+    [c,...c.querySelectorAll('*')].forEach(el=>{if(el.closest('.imp-hd')||el.closest('.ring'))return;if(effOp(el)<0.5)return;
+      if(el===c){for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim()){const rg=document.createRange();rg.selectNodeContents(n);add(rg.getBoundingClientRect())}}return}
+      if(el.tagName==='svg'||el.tagName==='IMG'||el.classList.contains('tile')||el.classList.contains('stp')||el.classList.contains('cond')||el.classList.contains('wp')||el.classList.contains('fp')||el.classList.contains('cbx')||el.classList.contains('mini')||el.classList.contains('tag')||el.classList.contains('num')||el.classList.contains('ttag')||el.classList.contains('wtag')||el.classList.contains('stamp')||el.classList.contains('cell')){add(el.getBoundingClientRect());return}
       for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim()){const rg=document.createRange();rg.selectNodeContents(n);add(rg.getBoundingClientRect())}}});
     if(x1<x0)return;const L=x0-cr.left,R=cr.right-x1,T=y0-top0,Bm=cr.bottom-y1;
     const name=(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,14);
     if(Math.abs(L-R)>14)out.push(`가로 ${Math.round(L)}/${Math.round(R)} :${name}`);
     if(Math.abs(T-Bm)>40)out.push(`세로 ${Math.round(T)}/${Math.round(Bm)} :${name}`);});
+  return out};
+/* 등장 순서 검사: 화면 글자의 단어가, 같은 장면에서 자막으로 나오기 전에 먼저 보이면 보고 */
+window.__checkOrder=function(){const out=[];const subs=(window.SUBS||[]).map(x=>[x[0],x[1],x[2].replace(/<[^>]+>/g,'')]);
+  const STOP=new Set(['개통','회원','회원님','확인','앤텔레콤','명의자','고객','통화']);
+  document.querySelectorAll('#scenes .scene').forEach(sc=>{if(sc.querySelector('.title-bg'))return;const a=+sc.dataset.s,e=+sc.dataset.e;
+    sc.querySelectorAll('*').forEach(el=>{if(el.closest('.bub')||el.closest('.imp-hd')||el.closest('.tg')||el.closest('.tgsub'))return;
+      const own=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim();if(!own)return;
+      let t=a+0.4,n=el;while(n&&n!==sc){if(n.dataset&&n.dataset.in!==undefined)t=Math.max(t,+n.dataset.in);n=n.parentElement}
+      const toks=own.split(/[\s·,()'"‘’“”「」\-~/:!?.]+/).filter(w=>w.length>=2&&/[가-힣]/.test(w)&&!STOP.has(w));
+      for(const w of toks){const before=subs.some(x=>x[0]>=a-8&&x[0]<=t+0.3&&x[2].includes(w));
+        const later=subs.find(x=>x[0]>t+0.3&&x[0]<e&&x[2].includes(w));
+        if(!before&&later)out.push({t:+t.toFixed(2),label:own.slice(0,24),word:w,spoken:+later[0].toFixed(2)})}});});
   return out};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
 /* 자동 맞춤 v3: 장면 끝 무렵의 최종 위치로, 장면에 한 번이라도 나오는 모든 요소를 재서
