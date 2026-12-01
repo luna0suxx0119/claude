@@ -190,22 +190,23 @@ window.__texts=function(){const out=[];const w=document.createTreeWalker(documen
   const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push((el.closest('.bub')?'[말풍선] ':'')+own)});
   return {subs:(window.SUBS||[]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
-/* 자동 맞춤: 장면 내용을 화면 가운데(960,499)에 두고, 좌우 여백 110px·위 128·아래 870 안에 들어가게 (최대 1.08배) */
+/* 자동 맞춤 v3: 장면 끝 무렵의 최종 위치로, 장면에 한 번이라도 나오는 모든 요소를 재서
+   화면 가운데(960,505)에 놓는다. 폭 1560(좌우 여백 180 이상), 높이 690(위 160~아래 850), 최대 1.08배 */
 function autofit(){
-  document.querySelectorAll('.zoom').forEach(z=>{
-    if(z.dataset.fit==='0')return;
-    const prev=z.style.transform; z.style.transform='none';
+  for(const sc of document.querySelectorAll('.scene')){
+    const z=sc.querySelector('.zoom'); if(!z||z.dataset.fit==='0')continue;
+    z.style.transform='none'; seek(+sc.dataset.e-0.5);
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-    z.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect();
-      if(r.width<1||r.height<1||r.width>=1800||r.height>=1000)return;
+    z.querySelectorAll('*').forEach(el=>{
+      const r=el.getBoundingClientRect(); if(r.width<1||r.height<1||r.width>=1800||r.height>=1000)return;
       x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
-    if(x1<x0){z.style.transform=prev;return}
+    if(x1<x0)continue;
     const w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;
-    const k=Math.min(+(z.dataset.zmax||1.08),1700/w,742/h);
+    const k=Math.min(+(z.dataset.zmax||1.08),1560/w,690/h);
     z.style.transformOrigin=`${cx}px ${cy}px`;
-    z.style.transform=`translate(${960-cx}px,${499-cy}px) scale(${k})`;
+    z.style.transform=`translate(${960-cx}px,${505-cy}px) scale(${k})`;
     z.dataset.fitInfo=[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h),k.toFixed(3)].join(',');
-  });
+  }
 }
 window.__setup=function(){init();return document.fonts.ready.then(()=>{if(window.__afterFonts)window.__afterFonts();autofit();seek(0);return {duration:window.DURATION}})};
 window.seek=seek;window.__checkSubs=checkSubs;window.__checkFrame=checkFrame;

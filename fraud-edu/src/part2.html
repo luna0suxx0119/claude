@@ -207,15 +207,15 @@ ${LR(576,85.8,3,'#50A8E0','부정개통 주의사항 안내','alert',`<span clas
 </div></section>`;
 
 /* S9 금지 행위 (조항은 작게, 금지 행동은 크게) */
-const PR=(x,t,ic,l1,l2)=>CD(x,262,760,372,`
- <div class="B" style="left:295px;top:30px;width:170px;height:170px"><div class="B" style="left:30px;top:30px">${tile(ic,'#8A96A2',110)}</div>${BAN(170,t+0.4)}</div>
- <div class="B" style="left:0;width:760px;top:222px;text-align:center;font-size:30px;font-weight:700;color:#55687A;white-space:nowrap">${l1}</div>
- <div class="B" style="left:0;width:760px;top:266px;text-align:center;font-size:60px;font-weight:800;color:#0B2D4B;white-space:nowrap">${l2}</div>`,`data-in="${t}" data-a="pop"`,'border:3px solid #F2C6C9');
+const PR=(x,t,ic,l1,l2)=>CD(x,262,660,350,`
+ <div class="B" style="left:255px;top:28px;width:150px;height:150px"><div class="B" style="left:25px;top:25px">${tile(ic,'#8A96A2',100)}</div>${BAN(150,t+0.4)}</div>
+ <div class="B" style="left:0;width:660px;top:200px;text-align:center;font-size:28px;font-weight:700;color:#55687A;white-space:nowrap">${l1}</div>
+ <div class="B" style="left:0;width:660px;top:244px;text-align:center;font-size:56px;font-weight:800;color:#0B2D4B;white-space:nowrap">${l2}</div>`,`data-in="${t}" data-a="pop"`,'border:3px solid #F2C6C9');
 const LAWS=(fs,h,ic)=>[['89.2','「전기통신사업법」 제50조(금지행위)'],['91.0','방송미디어통신위원회 가이드라인'],['93.9','동법 제30조']].map(([t,x])=>`<span class="src" style="font-size:${fs}px;height:${h}px" data-in="${t}">${icon('doc',ic,'#8A99A6',2)}${x}</span>`);
 H+=`<section class="scene" data-s="88.8" data-e="105.2"><div class="zoom">
 ${C(960,448,`<div style="display:flex;gap:14px">${LAWS(29,64,28).join('')}</div>`,'data-out="94.6"')}
 ${C(960,180,`<div style="display:flex;gap:12px">${LAWS(23,50,22).map(x=>x.replace(/ data-in="[0-9.]+"/,'')).join('')}</div>`,'data-in="94.8" data-a="down"')}
-${PR(170,95.3,'doc','실제 가입 의사를 제대로 확인하지 않고','계약 체결')}
+${PR(270,95.3,'doc','실제 가입 의사를 제대로 확인하지 않고','계약 체결')}
 ${PR(990,100.1,'swap','통신 서비스를','타인에게 제공·대여')}
 ${C(960,728,`<span class="fp" style="background:#E0484E;height:84px;font-size:44px;padding:0 54px;border-radius:42px;box-shadow:0 12px 28px rgba(224,72,78,.32)">${icon('ban',44,'#fff',2.6)}엄격히 금지</span>`,'data-in="103.0" data-a="pop" data-pulse="103.8"')}
 </div></section>`;
@@ -230,19 +230,21 @@ ${C(1430,520,person({w:125,kind:'hood'}),'data-in="115.2" data-a="pop"')}
 ${C(960,752,`<span class="fp" style="background:#E0484E">휴대폰 대출(일명 내구제 대출)</span>`,'data-in="120.0" data-a="pop"')}
 </div></section>`;
 
-/* S11 유심 → 대포폰 */
+/* S11 유심 → 대포폰 (가운데 기준 한 줄 흐름) */
+const NLAB=(x,html,t,a='')=>C(x,600,html,`data-in="${t}" ${a}`);
 H+=`<section class="scene" data-s="124.3" data-e="145.0"><div class="zoom">
-${C(360,490,person({w:120}),'data-in="124.8" data-a="pop"')}
-${C(360,612,`<span class="wp" style="height:52px;font-size:27px;padding:0 20px">명의자</span>`,'data-in="124.8"')}
-${C(960,490,person({w:130,kind:'hood'}),'data-in="125.2" data-a="pop"')}
-${C(700,250,`<div class="bub" style="--tx:78%">선불이라 소액결제도 안 되고<br>요금 청구될 일 없어요</div>`,'data-in="125.6" data-a="pop"')}
-${C(1220,250,`<div class="bub" style="--tx:22%">단순 개통 알바예요<br>신용 확인 절차일 뿐이에요</div>`,'data-in="130.4" data-a="pop"')}
-${ARW(560,480,'#8EC1E8',134.3)}
-${C(810,500,`<span class="mini" style="width:80px;height:80px;border-radius:20px;background:#1268B0">${icon('sim',44,'#fff',2.2)}</span>`,'data-in="134.3" data-a="pop" data-path="134.3,-450,0;134.6,-450,0;135.5,0,0"')}
-${ARW(1150,480,'#E0484E',137.2,150)}
-${C(1500,488,darkPhone(110),'data-in="137.6" data-a="pop"')}
-${C(1500,486,`<div class="stamp" style="rotate:-12deg;font-size:56px">대포폰</div>`,'data-in="141.6" data-a="stamp" data-d="0.45"')}
-${C(1500,720,`<div style="display:flex;gap:14px"><span class="wp" style="color:#D23C43" data-in="138.6">보이스피싱</span><span class="wp" style="color:#D23C43" data-in="139.4">불법 스팸</span><span class="wp" style="color:#D23C43" data-in="140.2">각종 범죄</span></div>`)}
+${C(960,250,`<div class="bub" style="--tx:50%">선불이라 소액결제도 안 되고<br>요금 청구될 일 없어요</div>`,'data-in="125.6" data-a="pop" data-out="130.0"')}
+${C(960,250,`<div class="bub" style="--tx:50%">단순 개통 알바예요<br>신용 확인 절차일 뿐이에요</div>`,'data-in="130.4" data-a="pop"')}
+${C(420,470,person({w:120}),'data-in="124.8" data-a="pop"')}
+${NLAB(420,`<span class="wp" style="height:52px;font-size:27px;padding:0 22px">명의자</span>`,124.8)}
+${C(960,470,person({w:130,kind:'hood'}),'data-in="125.2" data-a="pop"')}
+${NLAB(960,`<span class="wp" style="height:52px;font-size:27px;padding:0 22px">불법 업자</span>`,125.2)}
+${ARW(580,450,'#8EC1E8',134.3,216)}
+${C(688,392,`<span class="mini" style="width:76px;height:76px;border-radius:20px;background:#1268B0">${icon('sim',42,'#fff',2.2)}</span>`,'data-in="134.3" data-a="pop" data-path="134.3,-208,0;134.6,-208,0;135.5,0,0"')}
+${ARW(1125,450,'#E0484E',137.2,220)}
+${C(1500,466,darkPhone(94),'data-in="137.6" data-a="pop"')}
+${NLAB(1500,`<span class="fp" style="background:#E0484E;height:52px;font-size:27px;padding:0 24px">대포폰</span>`,141.6,'data-a="pop" data-pulse="142.3"')}
+${C(960,712,`<div style="display:flex;gap:14px"><span class="wp" style="color:#D23C43" data-in="138.6">보이스피싱</span><span class="wp" style="color:#D23C43" data-in="139.4">불법 스팸</span><span class="wp" style="color:#D23C43" data-in="140.2">각종 범죄</span></div>`)}
 </div></section>`;
 
 /* S12 위법 행위 */
