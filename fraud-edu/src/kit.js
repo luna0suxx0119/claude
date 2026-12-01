@@ -26,5 +26,7 @@ function W(key,word,off=0){const k=K[key];const p=k.text.replace(/<[^>]+>/g,'');
 const S=k=>K[k].s, Ee=k=>K[k].e;
 /* 장면 구간: 첫 자막 0.6초 전 ~ 다음 장면 첫 자막 0.2초 전 (0.4초 겹쳐 교차) */
 const SPAN=(a,b)=>`data-s="${(S(a)-0.6).toFixed(2)}" data-e="${(b?S(b)-0.2:window.DURATION-0.2).toFixed(2)}"`;
-window.KIT={C,B,CD,XB,BAN,ARW,CK,NODE,PER,build,W,S,Ee,SPAN,K,syl};
+/* 카드 둘레를 따라 그려지는 테두리(1초, 부드럽게) + 다 그린 뒤 은은한 빛 */
+const RING=(w,h,r,t,col='#1268B0',d=1.0)=>`<svg class="B ring" style="left:0;top:0;pointer-events:none;overflow:visible" width="${w}" height="${h}"><rect x="3" y="3" width="${w-6}" height="${h-6}" rx="${r}" fill="none" stroke="${col}" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-in="${t}" data-a="draw" data-d="${d}"/></svg><div class="B ring" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:${r+3}px;box-shadow:0 0 0 12px rgba(18,104,176,.12),0 16px 40px rgba(18,104,176,.22);pointer-events:none" data-in="${(t+d*0.8).toFixed(2)}" data-a="fade" data-d="0.6"></div>`;
+window.KIT={C,B,CD,XB,BAN,ARW,CK,NODE,PER,build,W,S,Ee,SPAN,K,syl,RING};
 })();

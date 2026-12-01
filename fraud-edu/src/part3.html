@@ -13,7 +13,7 @@
 <script src="kit.js"></script>
 <script>
 const {icon,tile,person,phoneSVG,darkPhone,shieldSVG}=FX;
-const {C,B,CD,XB,BAN,ARW,CK,NODE,PER,build,W,S,Ee,SPAN}=KIT;
+const {C,B,CD,XB,BAN,ARW,CK,NODE,PER,build,W,S,Ee,SPAN,RING}=KIT;
 /* ---------- 원고 (엑셀 E26~E55, 글자 그대로) ---------- */
 const RAW=[
 ['26a','E26','이제 회원님과 사업장을 범죄 피해로부터 지키기 위해,'],
@@ -101,12 +101,12 @@ const RAW=[
 ['50b','E50','다음은 실제 비대면 개통에서 발생한 <b>부정개통 사례</b>입니다.'],
 ['51a','E51','사례 1. 인스타그램, 틱톡, 페이스북 등 <b>SNS 소액대출 광고</b>를 통해',1],
 ['51b','E51','대출 상담을 진행하면서,'],
-['51c','E51','대출 심사 및 신용도 조회를 명목으로 <b>간편인증</b>을 요구하여 개통.'],
+['51c','E51','대출 심사 및 신용도 조회를 명목으로 <b>간편인증</b>을 요구하여 개통하고,'],
 ['51d','E51','해피콜 질문에 대비한 <b>답변 스크립트</b>를 문자로 보내'],
-['51e','E51','그대로 응답하도록 유도함.'],
+['51e','E51','그대로 응답하도록 유도한 사례가 있습니다.'],
 ['52a','E52','사례 2. 알바몬 등 구인구직 사이트에 <b>재택근무 구인글</b>을 게시하고,',1],
 ['52b','E52','인터넷 화상 강의 등을 전사(타이핑)하는 업무라고 속인 뒤,'],
-['52c','E52','<b>작업용 태블릿</b> 발급을 명목으로 개통을 유도함.'],
+['52c','E52','<b>작업용 태블릿</b> 발급을 명목으로 개통을 유도한 사례가 있습니다.'],
 ['53a','E53','한편, 고객센터에서 직접 해피콜을 진행하는',1],
 ['53b','E53','<b>N플랫폼 개통</b>의 경우에도 주의가 필요합니다.'],
 ['54a','E54','고객센터에서 기본 검증을 진행하지만,'],
@@ -344,7 +344,7 @@ ${CD(1080,230,640,470,`<div style="height:470px;display:flex;flex-direction:colu
   <span class="fp" style="background:#E0484E;height:50px;font-size:26px;box-shadow:none" data-in="${W('49b','즉시')}" data-a="pop">즉시</span>
   ${tile('headset','#1268B0',150)}<div style="font-size:56px;font-weight:800;color:#0B3A63;line-height:1.1">영업지원팀</div>
   <span class="fp" style="background:#0B3A63;height:56px;font-size:28px;box-shadow:none" data-in="${W('49b','정지 및 해지')}" data-a="pop">해당 회선 정지 및 해지 요청</span></div>
-  <div class="hlb5" data-in="${W('49b','영업지원팀')}" data-a="fade" data-d="0.5"></div>`,`data-in="${S('49b')}" data-a="pop"`)}
+  ${RING(640,470,28,W('49b','영업지원팀'))}`,`data-in="${S('49b')}" data-a="pop"`)}
 </div></section>`;
 
 /* P16 방심 금지 → 부정개통 사례 (가운데 배치) */
@@ -370,7 +370,7 @@ ${CD(330,580,1260,130,`<div style="height:130px;display:flex;align-items:center;
 H+=`<section class="scene" ${SPAN('52a','53a')}><div class="zoom">
 ${C(960,190,`<span class="fp" style="background:#0B3A63;height:58px;font-size:30px">사례 2</span>`,`data-in="${S('52a')}" data-a="pop"`)}
 ${C(960,272,`<div style="display:flex;gap:12px"><span class="wp" style="height:52px;font-size:26px" data-in="${W('52a','알바몬')}">알바몬</span><span class="wp" style="height:52px;font-size:26px" data-in="${W('52a','구인구직')}">구인구직 사이트</span></div>`)}
-${ROW(340,[[W('52a','재택근무'),'home','#50A8E0','재택근무 구인글','게시'],[W('52b','인터넷'),'monitor','#1268B0','전사(타이핑) 업무','인터넷 화상 강의 등 · 속인 뒤'],[W('52c','작업용'),'tablet','#E0484E','작업용 태블릿','발급 명목 개통 유도',1]],[S('52b')-0.3,W('52c','작업용')-0.3])}
+${ROW(340,[[W('52a','재택근무'),'home','#50A8E0','재택근무 구인글','게시'],[W('52b','인터넷'),'monitor','#1268B0','전사(타이핑) 업무','인터넷 화상 강의 등 · 속임'],[W('52c','작업용'),'tablet','#E0484E','작업용 태블릿','발급 명목 개통 유도',1]],[S('52b')-0.3,W('52c','작업용')-0.3])}
 </div></section>`;
 
 /* P19 N플랫폼 개통 */
@@ -393,7 +393,7 @@ H+=`<section class="scene" ${SPAN('55a',null)}><div class="zoom">
 ${CD(220,250,560,430,`<div style="height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${tile('search','#E0484E',130)}<div style="font-size:36px;font-weight:800;color:#D23C43">의심스러운 개통 접수</div><div style="font-size:25px;font-weight:600;color:#6A7C8C">앞서 말씀드린 사례와 유사</div></div>`,`data-in="${S('55a')}" data-a="pop"`,'border:3px solid #F2C6C9')}
 ${ARW(880,445,'#1268B0',S('55c')-0.3,130)}
 ${CD(1110,250,560,430,`<div style="height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px"><span class="fp" style="background:#E0484E;height:50px;font-size:26px;box-shadow:none" data-in="${W('55c','즉시')}" data-a="pop">즉시</span>${tile('headset','#1268B0',140)}<div style="font-size:46px;font-weight:800;color:#0B3A63">영업관리팀 문의</div></div>
-  <div class="hlb5" data-in="${W('55c','영업관리팀')}" data-a="fade" data-d="0.5"></div>`,`data-in="${S('55c')}" data-a="pop"`)}
+  ${RING(560,430,28,W('55c','영업관리팀'))}`,`data-in="${S('55c')}" data-a="pop"`)}
 </div></section>`;
 
 document.getElementById('scenes').innerHTML=H;

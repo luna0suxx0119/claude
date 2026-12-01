@@ -211,7 +211,7 @@ window.__checkInner=function(t){seek(t);const out=[];
     const hd=c.querySelector('.imp-hd');const top0=hd?hd.getBoundingClientRect().bottom:cr.top;
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
     const add=r=>{if(r.width<2||r.height<2)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)};
-    c.querySelectorAll('*').forEach(el=>{if(el.closest('.imp-hd'))return;if(effOp(el)<0.5)return;
+    c.querySelectorAll('*').forEach(el=>{if(el.closest('.imp-hd')||el.closest('.ring'))return;if(effOp(el)<0.5)return;
       if(el.tagName==='svg'||el.tagName==='IMG'||el.classList.contains('tile')||el.classList.contains('stp')||el.classList.contains('cond')||el.classList.contains('wp')||el.classList.contains('fp')||el.classList.contains('cbx')||el.classList.contains('mini')||el.classList.contains('tag')){add(el.getBoundingClientRect());return}
       for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim()){const rg=document.createRange();rg.selectNodeContents(n);add(rg.getBoundingClientRect())}}});
     if(x1<x0)return;const L=x0-cr.left,R=cr.right-x1,T=y0-top0,Bm=cr.bottom-y1;
