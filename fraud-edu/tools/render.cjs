@@ -44,6 +44,14 @@ async function check(browser) {
     for (const i of iss) { const k = i.type + i.el; if (!seen.has(k)) { seen.add(k); console.log(JSON.stringify(i)); n++; } }
   }
   console.log(n ? `문제 ${n}건` : '화면 밖·자막 겹침 없음');
+  // 빈 화면·빈 박스 (0.5초 넘게 이어질 때만 보고)
+  let runs={},rep=0;
+  for (let t = 0; t <= info.duration; t += 0.25) {
+    const iss = await page.evaluate(t => window.__checkEmpty(t), t);
+    for (const k of Object.keys(runs)) if (!iss.includes(k)) { const [a,b]=runs[k]; if (b-a>=0.5) { console.log(`${k} | ${a.toFixed(2)}~${b.toFixed(2)}s`); rep++; } delete runs[k]; }
+    for (const k of iss) runs[k] = runs[k] ? [runs[k][0], t] : [t, t];
+  }
+  console.log(rep ? `빈 화면·빈 박스 ${rep}건` : '빈 화면·빈 박스 없음');
 }
 
 function ffmpegChunk(file, fps) {

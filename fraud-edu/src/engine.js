@@ -193,6 +193,16 @@ function checkFrame(t){
 window.__texts=function(){const out=[];const w=document.createTreeWalker(document.getElementById('scenes'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t)}
   const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push((el.closest('.bub')?'[말풍선] ':'')+own)});
   return {subs:(window.SUBS||[]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
+/* 빈 화면·빈 박스 검사: 자막이 보이는데 내용이 없거나, 보이는 카드 안에 보이는 내용이 없으면 보고 */
+function effOp(el){let op=1,n=el;while(n&&n.id!=='stage'){const cs=getComputedStyle(n);if(cs.visibility==='hidden')return 0;op*=parseFloat(cs.opacity);n=n.parentElement}return op}
+function isLeaf(el){return el.tagName==='svg'||el.tagName==='IMG'||[...el.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())}
+window.__checkEmpty=function(t){seek(t);const out=[];const subOn=subEl.style.visibility==='visible'&&+subEl.style.opacity>0.5;
+  const root=document.getElementById('scenes');let leaves=0;
+  root.querySelectorAll('*').forEach(el=>{if(isLeaf(el)&&!el.closest('svg *')){const r=el.getBoundingClientRect();if(r.width>4&&effOp(el)>0.3)leaves++}});
+  if(subOn&&leaves===0)out.push('빈 화면');
+  root.querySelectorAll('.card,.cd').forEach(c=>{if(effOp(c)<0.3)return;let has=false;
+    c.querySelectorAll('*').forEach(el=>{if(!has&&isLeaf(el)&&effOp(el)>0.3)has=true});if(!has)out.push('빈 박스:'+(c.textContent||'').trim().slice(0,16))});
+  return out};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
 /* 자동 맞춤 v3: 장면 끝 무렵의 최종 위치로, 장면에 한 번이라도 나오는 모든 요소를 재서
    화면 가운데(960,505)에 놓는다. 폭 1560(좌우 여백 180 이상), 높이 690(위 160~아래 850), 최대 1.08배 */
