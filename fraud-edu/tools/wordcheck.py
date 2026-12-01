@@ -5,6 +5,8 @@ texts=json.load(open(sys.argv[1],encoding='utf-8')); wb=openpyxl.load_workbook(s
 r0,r1=int(sys.argv[3]),int(sys.argv[4])
 cells=[ws[f'E{r}'].value for r in range(r0,r1+1) if ws[f'E{r}'].value]
 cells=[c for c in cells if c.strip()!='안녕하세요, 앤텔레콤입니다.']
+# 해피콜 스크립트 칸의 앞머리 표시((인사), Q1. (본인 확인) 등)는 화면 꼬리표로만 쓰고 읽지 않으므로 비교에서 뺀다
+cells=[re.sub(r'^\s*(Q\d\.\s*)?\([^)]*\)\s*','',c) for c in cells]
 allref=' '.join(str(c.value) for row in ws.iter_rows() for c in row if isinstance(c.value,str))
 ns=lambda s:re.sub(r'\s+',' ',s).strip()
 a=ns(' '.join(cells)); b=ns(' '.join(texts['subs']))
@@ -16,7 +18,7 @@ else:
     for op,i1,i2,j1,j2 in sm.get_opcodes():
         if op!='equal': print(f'  {op}: 원문「{a[max(0,i1-8):i2+8]}」 / 자막「{b[max(0,j1-8):j2+8]}」')
 ref=re.sub(r'\s+','',allref)
-ok_extra={'VS','≠','+'}
+ok_extra={'VS','≠','+','●'}
 print('== 화면 문구 단어 검사 (원고 전체에 없는 단어)')
 bad=0
 bubs=[]; infl=[]
