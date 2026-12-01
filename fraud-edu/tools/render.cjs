@@ -1,6 +1,7 @@
 // HTML(seek 타임라인) → 스틸 PNG / MP4 / 검사
 // 사용:
 //   node tools/render.cjs src/part1.html --stills 3,15,40 --outdir out/part1
+//   node tools/render.cjs src/part1.html --texts out/part1_texts.json  (화면 문구·자막 추출)
 //   node tools/render.cjs src/part1.html --check
 //   node tools/render.cjs src/part1.html --video out/part1.mp4 [--fps 30] [--workers 4] [--from 0 --to 10]
 const { chromium } = require('playwright');
@@ -87,7 +88,8 @@ async function video(browser) {
 (async () => {
   const browser = await chromium.launch();
   try {
-    if (opt('stills')) await stills(browser);
+    if (opt('texts')) { const { page } = await openPage(browser); fs.writeFileSync(path.resolve(opt('texts')), JSON.stringify(await page.evaluate(() => window.__texts()), null, 1)); console.log('texts ->', opt('texts')); }
+    else if (opt('stills')) await stills(browser);
     else if (opt('check')) await check(browser);
     else if (opt('video')) await video(browser);
     else console.log('옵션: --stills | --check | --video');

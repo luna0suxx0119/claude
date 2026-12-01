@@ -1,0 +1,26 @@
+# 원고 단어 검사: (1) 자막을 이으면 엑셀 원문과 글자 하나까지 같은지 (2) 화면 문구의 단어가 모두 원고에 있는지
+# 사용: python3 tools/wordcheck.py out/part2_texts.json 시나리오.xlsx 11 25
+import sys, json, re, openpyxl
+texts=json.load(open(sys.argv[1],encoding='utf-8')); wb=openpyxl.load_workbook(sys.argv[2]); ws=wb.worksheets[0]
+r0,r1=int(sys.argv[3]),int(sys.argv[4])
+cells=[ws[f'E{r}'].value for r in range(r0,r1+1) if ws[f'E{r}'].value]
+cells=[c for c in cells if c.strip()!='안녕하세요, 앤텔레콤입니다.']
+allref=' '.join(str(c.value) for row in ws.iter_rows() for c in row if isinstance(c.value,str))
+ns=lambda s:re.sub(r'\s+',' ',s).strip()
+a=ns(' '.join(cells)); b=ns(' '.join(texts['subs']))
+print('== 자막 대조 (엑셀 E%d~E%d)'%(r0,r1))
+if a==b: print('  일치: 자막을 이으면 원문과 글자까지 같음')
+else:
+    import difflib
+    sm=difflib.SequenceMatcher(None,a,b)
+    for op,i1,i2,j1,j2 in sm.get_opcodes():
+        if op!='equal': print(f'  {op}: 원문「{a[max(0,i1-8):i2+8]}」 / 자막「{b[max(0,j1-8):j2+8]}」')
+ref=re.sub(r'\s+','',allref)
+ok_extra={'VS','≠'}
+print('== 화면 문구 단어 검사 (원고 전체에 없는 단어)')
+bad=0
+for lab in texts['labels']+texts.get('badges',[]):
+    toks=[t for t in re.split(r'[\s·,()（）「」『』\'"“”‘’.!?~\-/:]+',lab) if t]
+    miss=[t for t in toks if t not in ref and not re.fullmatch(r'[0-9ⅠⅡⅢⅣ]+',t) and t not in ok_extra]
+    if miss: bad+=1; print(f'  「{lab}」 → 원고에 없음: {miss}')
+print('  문제 없음' if not bad else f'  {bad}건')

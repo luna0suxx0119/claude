@@ -59,6 +59,15 @@ const P={
  monitor:'<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
  tablet:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/>',
  checkcircle:'<circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>',
+ scanner:'<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M6.5 11 8 4.5h8l1.5 6.5"/><path d="M7 15.5h10"/>',
+ phonelock:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><rect x="9.3" y="11" width="5.4" height="4.6" rx="1"/><path d="M10.4 11V9.7a1.6 1.6 0 0 1 3.2 0V11"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m21 16-5-5-9 9"/>',
+ files:'<rect x="8" y="3" width="12" height="15" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7"/><path d="M11.5 8h5"/><path d="M11.5 12h5"/>',
+ monitorcheck:'<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 16.5V21"/><path d="m9 10 2 2 4-4"/>',
+ usercheck:'<circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/><path d="m15 8 2 2"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ hammer:'<path d="m13 3.5 7 7-3 3-7-7z"/><path d="m11.5 10.5-7.3 7.3a1.6 1.6 0 0 0 2.3 2.3l7.3-7.3"/>',
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -72,6 +81,7 @@ function tile(n,bg,size=148,isz){isz=isz||Math.round(size*.45);return `<div clas
 
 /* ---------- 인물·사물 일러스트 ---------- */
 function person({w=116,skin='#F6CDB0',hair='#2A2D34',body='#1E78BF',kind='normal'}={}){
+  if(kind==='elder')hair='#C5CBD2';
   // v2 인물: 큰 머리 + 둥근 몸통 (가로:세로 = 120:168)
   const h=w*168/120;
   if(kind==='hood'){
@@ -176,6 +186,9 @@ function checkFrame(t){
     if(sr&&r.bottom>sr.top+2&&r.top<sr.bottom&&r.right>sr.left&&r.left<sr.right&&!el.closest('.allow-under'))issues.push({t,type:'자막겹침',el:(el.className||el.tagName)+':'+(el.textContent||'').trim().slice(0,20)});
   });return issues;
 }
+window.__texts=function(){const out=[];const w=document.createTreeWalker(document.getElementById('scenes'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t)}
+  const labs=[];document.querySelectorAll('#scenes *').forEach(el=>{const own=[...el.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join(' ').replace(/\s+/g,' ').trim();if(own)labs.push(own)});
+  return {subs:(window.SUBS||[]).map(s=>s[2].replace(/<[^>]+>/g,'')),labels:[...new Set(labs)],badges:(window.BADGE||[]).map(b=>b[2]+' '+b[3])}};
 window.FX={icon,tile,person,phoneSVG,darkPhone,shieldSVG,E,clamp};
 window.__setup=function(){init();return document.fonts.ready.then(()=>{if(window.__afterFonts)window.__afterFonts();seek(0);return {duration:window.DURATION}})};
 window.seek=seek;window.__checkSubs=checkSubs;window.__checkFrame=checkFrame;
