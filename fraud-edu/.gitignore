@@ -1,3 +1,6 @@
 out/**/*.mp4
 out/**/*.parts/
 out/*_stills/
+out/**/*.m4a
+out/*.m4a
+out/*.mp4
