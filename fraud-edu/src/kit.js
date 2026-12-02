@@ -16,9 +16,9 @@ const RATE=6.2;
 function syl(s){s=s.replace(/<[^>]+>/g,'');let n=0;for(const ch of s){if(/[가-힣]/.test(ch))n+=1;else if(/[0-9]/.test(ch))n+=0.9;else if(/[A-Za-z]/.test(ch))n+=0.45;else if(ch===',')n+=0.9;else if(/[.?!]/.test(ch))n+=1.2;}return n}
 function build(raw,start,{cellGap=0.9,sceneGap=1.4}={}){
   const subs=[];let t=start,prev=null;
-  for(const [key,cell,text,brk] of raw){
+  for(const [key,cell,text,brk,fixed] of raw){
     if(prev!==null)t+=brk?sceneGap:(cell!==prev?cellGap:0);
-    const d=Math.max(1.7,syl(text)/RATE);K[key]={s:+t.toFixed(2),e:+(t+d).toFixed(2),text};subs.push([K[key].s,K[key].e,text]);t+=d;prev=cell;}
+    const d=fixed||Math.max(1.7,syl(text)/RATE);K[key]={s:+t.toFixed(2),e:+(t+d).toFixed(2),text};subs.push([K[key].s,K[key].e,text]);t+=d;prev=cell;}
   return {subs,end:+t.toFixed(2)};
 }
 /* 단어가 들리는 순간 */
