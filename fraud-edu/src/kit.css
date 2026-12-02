@@ -36,3 +36,10 @@
 .hlb5{position:absolute;inset:0;border-radius:inherit;border:6px solid #1268B0;pointer-events:none}
 .imp.navy{border-color:#0B3A63;box-shadow:0 16px 40px rgba(9,62,102,.16)}
 .imp.navy .imp-hd{background:#0B3A63}
+
+/* 해피콜 대본 카드 v2 (12/02): 넓은 카드, 왼쪽 위 정렬, 큰 글씨, 지난 줄 흐리게 */
+.scr2{position:absolute;left:0;top:0;width:1360px;height:600px;padding:44px 64px;font-size:38px;font-weight:600;color:#14273A;line-height:1.55;text-align:left}
+.scr2 .tg{display:inline-block;background:#0B3A63;color:#fff;font-size:30px;font-weight:800;padding:7px 22px;border-radius:22px;margin-bottom:18px}
+.scr2 .tgsub{font-size:28px!important;color:#55687A!important;margin:-4px 0 10px!important;font-weight:700}
+.scr2 b{color:#1268B0;font-weight:800}
+.scr2 i{font-style:normal;color:#C8333A;font-weight:800;background:#FDECEC;padding:0 10px;border-radius:8px}

@@ -119,13 +119,14 @@ function shieldSVG(w=230){const h=w*1.12;return `<svg width="${w}" height="${h}"
 let scenes=[],anims=[],SUBS=[],BADGE=[],subEl,badgeEl,lastSub=-2,lastBadge=-2;
 function init(){
   scenes=[...document.querySelectorAll('.scene')];
-  anims=[...document.querySelectorAll('[data-in],[data-pulse],[data-path],[data-count],[data-out],[data-kf]')].map(el=>{
+  anims=[...document.querySelectorAll('[data-in],[data-pulse],[data-path],[data-count],[data-out],[data-kf],[data-dim]')].map(el=>{
     const d=el.dataset;
     return {el,tin:d.in!==undefined?+d.in:null,a:d.a||'up',d:+(d.d||(d.a==='draw'?0.8:d.a==='pop'?0.55:0.5)),
       out:d.out!==undefined?+d.out:null,
       pulse:d.pulse?d.pulse.split(',').map(Number):[],
       path:d.path?d.path.split(';').map(s=>s.split(',').map(Number)):null,
       kf:d.kf?d.kf.split(';').map(s=>s.split(',').map(Number)):null,
+      dim:d.dim!==undefined?+d.dim:null,
       count:d.count?d.count.split(',').map(Number):null};
   });
   subEl=document.getElementById('sub'); badgeEl=document.getElementById('badge');
@@ -156,6 +157,7 @@ function seek(t){
       }
     }
     if(A.out!==null){op*=1-clamp((t-A.out)/0.35)}
+    if(A.dim!==null){op*=1-0.55*clamp((t-A.dim)/0.35)}
     for(const pt of A.pulse){const p=(t-pt)/0.7;if(p>0&&p<1){const k=1+0.08*Math.sin(Math.PI*p);sx*=k;sy*=k}}
     if(A.path){const K=A.path;let x=K[0][1],y=K[0][2];
       for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){const q=E.inOut((t-K[i][0])/(K[i+1][0]-K[i][0]));x=K[i][1]+(K[i+1][1]-K[i][1])*q;y=K[i][2]+(K[i+1][2]-K[i][2])*q}else if(t>K[i+1][0]){x=K[i+1][1];y=K[i+1][2]}}
@@ -205,7 +207,7 @@ window.__checkEmpty=function(t){seek(t);const out=[];const subOn=subEl.style.vis
   return out};
 /* 카드 안 정렬 검사: 보이는 카드마다 안쪽 내용의 좌우 여백 차이(가로)와 위아래 여백 차이(세로) */
 window.__checkInner=function(t){seek(t);const out=[];
-  document.querySelectorAll('#scenes .card,#scenes .cd,#scenes .imp').forEach(c=>{if(effOp(c)<0.5)return;
+  document.querySelectorAll('#scenes .card,#scenes .cd,#scenes .imp').forEach(c=>{if(effOp(c)<0.5)return;if(c.classList.contains('readcard'))return;
     if(c.parentElement&&c.parentElement.closest('.card,.cd,.imp'))return;
     const cr=c.getBoundingClientRect();if(cr.width<120)return;
     const hd=c.querySelector('.imp-hd');const top0=hd?hd.getBoundingClientRect().bottom:cr.top;

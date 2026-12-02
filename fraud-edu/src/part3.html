@@ -288,20 +288,21 @@ ${CD(245,600,1430,190,`<div style="height:190px;display:flex;align-items:center;
 /* 대화 장면 공통: 회원(녹취) · 상대 · 탭 · 스크립트 카드 */
 const DLG=(span,head,headBg,tabs,right,items,introKey,intro)=>{
   // items: [tabIndex, startKey, endKey|null, html]
-  let h=`<section class="scene" ${span}><div class="zoom">
-${C(960,150,`<span class="fp" style="background:${headBg};height:56px;font-size:28px">${icon('call',28,'#fff',2.2)}${head}</span>`,`data-in="${S(introKey)}" data-a="pop"`)}
-${C(230,480,PER({w:120,body:'#0B3A63'},'회원',`<span class="mono">● 녹취</span>`),`data-in="${S(introKey)}" data-a="pop"`)}
-${C(1690,480,PER({w:120,body:'#50A8E0'},right),`data-in="${S(introKey)}" data-a="pop"`)}
+  let h=`<section class="scene" ${span}><div class="zoom" data-fit="0" style="--z:1">
+${C(960,142,`<span class="fp" style="background:${headBg};height:56px;font-size:28px">${icon('call',28,'#fff',2.2)}${head}</span>`,`data-in="${S(introKey)}" data-a="pop"`)}
+${C(148,560,PER({w:92,body:'#0B3A63'},'회원',`<span class="mono">● 녹취</span>`),`data-in="${S(introKey)}" data-a="pop"`)}
+${C(1772,560,PER({w:92,body:'#50A8E0'},right),`data-in="${S(introKey)}" data-a="pop"`)}
 ${intro}`;
   const ts=items.map(it=>S(it[1]));
   const kfTab=i=>{const pts=[];for(let k=i;k<tabs.length;k++){const tk=ts[k]-0.3,x=(-k*65+i*130).toFixed(1);if(k>i)pts.push(`${(tk-0.01).toFixed(2)},${(-(k-1)*65+i*130).toFixed(1)},0,1`);pts.push(`${(tk+0.35).toFixed(2)},${x},0,1`)}return pts.join(';')};
   tabs.forEach((tb,i)=>{const on=ts[i],off=ts[i+1];const kf=`data-kf="${kfTab(i)}"`;
-    h+=C(960,232,`<span class="tab" style="position:relative">${tb}</span>`,`data-in="${on-0.3}" data-a="fade" ${kf}`);
-    h+=C(960,232,`<span class="tab on">${tb}</span>`,`data-in="${on}" data-a="fade" data-d="0.3" ${off?`data-out="${off-0.1}"`:''} ${kf}`);
-    if(off)h+=C(960,232,`<span class="tab done">${icon('check',20,'#1268B0',3)}${tb}</span>`,`data-in="${off}" data-a="fade" data-d="0.3" ${kf}`);});
-  h+=B(430,280,`<div class="card" style="position:relative;width:1060px;height:520px;border-radius:28px">${items.map((it,i)=>{const nx=items[i+1];return `<div class="scr" data-in="${S(it[1])}" data-a="fade" data-d="0.35" ${nx?`data-out="${S(nx[1])-0.35}"`:''}><div class="scr-in">${it[3]}</div></div>`}).join('')}</div>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
+    h+=C(960,222,`<span class="tab" style="position:relative">${tb}</span>`,`data-in="${on-0.3}" data-a="fade" ${kf}`);
+    h+=C(960,222,`<span class="tab on">${tb}</span>`,`data-in="${on}" data-a="fade" data-d="0.3" ${off?`data-out="${off-0.1}"`:''} ${kf}`);
+    if(off)h+=C(960,222,`<span class="tab done">${icon('check',20,'#1268B0',3)}${tb}</span>`,`data-in="${off}" data-a="fade" data-d="0.3" ${kf}`);});
+  h+=B(280,272,`<div class="card readcard" style="position:relative;width:1360px;height:600px;border-radius:28px">${items.map((it,i)=>{const nx=items[i+1];return `<div class="scr2" data-in="${S(it[1])}" data-a="fade" data-d="0.35" ${nx?`data-out="${S(nx[1])-0.35}"`:''}><div class="scr-in">${it[3]}</div></div>`}).join('')}</div>`,`data-in="${S(items[0][1])-0.3}" data-a="fade"`);
   return h+`</div></section>`;};
-const L=(k,html)=>`<div data-in="${S(k)}" data-a="fade" data-d="0.3">${html}</div>`;
+const NEXTK={};RAW.forEach((r,i)=>{const n=RAW[i+1];if(n&&n[1]===r[1])NEXTK[r[0]]=n[0]});
+const L=(k,html)=>`<div data-in="${S(k)}" data-a="fade" data-d="0.3" ${NEXTK[k]?`data-dim="${S(NEXTK[k])}"`:''}>${html}</div>`;
 
 /* P11 개통 전 해피콜 시작 (E36) */
 H+=`<section class="scene" ${SPAN('36a','37a')}><div class="zoom">
@@ -316,8 +317,8 @@ H+=DLG(SPAN('37a','44a'),'개통 전 해피콜 · 인증번호','#1268B0',['인�
  [1,'38a',0,`<span class="tg">Q1 · 본인 확인</span>${L('38a','고객님의 정확한 본인 확인을 위해,')}${L('38b','<b>성함</b>과 <b>생년월일</b>을 말씀해 주시겠습니까?')}`],
  [2,'39a',0,`<span class="tg">Q2 · 가입 의사 확인</span>${L('39a','이번에 신청하신<br><b>요금제 명칭</b>(또는 월 요금)이 어떻게 되십니까?')}`],
  [3,'40a',0,`<span class="tg">Q3 · 유심 확인</span><div class="tgsub" style="font-size:24px;color:#6A7C8C;margin:-6px 0 6px">멤버십 직접 접수 시</div>${L('40a','개통 신청 페이지에 입력하신<br><b>유심 카드의 일련번호</b>를')}${L('40b','다시 한번 확인해 주시겠습니까?')}`],
- [4,'41a',0,`<div style="font-size:28px;line-height:1.55"><span class="tg">Q4 · 실사용 목적 및 법적 고지</span>${L('41a','앤텔레콤은 <b>본인 실사용 목적</b>으로만 개통이 가능합니다.')}${L('41b','만약 현금 등 대가로 이 회선을 타인에게 대여하거나')}${L('41c','판매할 경우 명백한 <i>형사처벌</i> 대상으로,')}${L('41d','<i>1년 이하의 징역</i> 또는 <i>5천만 원 이하의 벌금</i>이 부과될 수 있으며')}${L('41e','모든 <b>민형사상 책임</b>은 명의자 본인에게 있습니다.')}${L('41f','고객님이 직접 사용할 목적이 맞으십니까?')}</div>`],
- [5,'42a',0,`<div style="font-size:26px;line-height:1.5"><span class="tg">Q5 · 대출·취업·결합할인 사기 피해 예방 안내</span>${L('42a','최근 비대면 개통을 악용한 사기 피해가 늘고 있어 안내해 드립니다.')}${L('42b',"<b>'대출 심사 조건'</b>, <b>'신용등급 상향'</b>,")}${L('42c',"<b>'타이핑 알바 등 취업 알선'</b>, <b>'인터넷 결합 할인'</b>을 이유로")}${L('42d','휴대폰 개통을 요구하거나,')}${L('42e','개통 사실을 비밀로 하라고 하는 경우는 <i>100% 사기</i>입니다.')}${L('42f','이런 요구에 응하시면 나중에 큰 금전적 피해를 입으실 수 있습니다.')}${L('42g','혹시 이와 같은 제안을 받으신 적은 없으시고,')}${L('42h','고객님께서 직접 사용하시는 것이 맞으십니까?')}</div>`],
+ [4,'41a',0,`<div style="font-size:35px;line-height:1.55"><span class="tg">Q4 · 실사용 목적 및 법적 고지</span>${L('41a','앤텔레콤은 <b>본인 실사용 목적</b>으로만 개통이 가능합니다.')}${L('41b','만약 현금 등 대가로 이 회선을 타인에게 대여하거나')}${L('41c','판매할 경우 명백한 <i>형사처벌</i> 대상으로,')}${L('41d','<i>1년 이하의 징역</i> 또는 <i>5천만 원 이하의 벌금</i>이 부과될 수 있으며')}${L('41e','모든 <b>민형사상 책임</b>은 명의자 본인에게 있습니다.')}${L('41f','고객님이 직접 사용할 목적이 맞으십니까?')}</div>`],
+ [5,'42a',0,`<div style="font-size:33px;line-height:1.5"><span class="tg">Q5 · 대출·취업·결합할인 사기 피해 예방 안내</span>${L('42a','최근 비대면 개통을 악용한 사기 피해가 늘고 있어 안내해 드립니다.')}${L('42b',"<b>'대출 심사 조건'</b>, <b>'신용등급 상향'</b>,")}${L('42c',"<b>'타이핑 알바 등 취업 알선'</b>, <b>'인터넷 결합 할인'</b>을 이유로")}${L('42d','휴대폰 개통을 요구하거나,')}${L('42e','개통 사실을 비밀로 하라고 하는 경우는 <i>100% 사기</i>입니다.')}${L('42f','이런 요구에 응하시면 나중에 큰 금전적 피해를 입으실 수 있습니다.')}${L('42g','혹시 이와 같은 제안을 받으신 적은 없으시고,')}${L('42h','고객님께서 직접 사용하시는 것이 맞으십니까?')}</div>`],
  [6,'43a',0,`<span class="tg" style="background:#E0484E">처벌 고지</span>${L('43a','전기통신사업법에 따라<br>타인의 통신 제공용으로 개통 시')}${L('43b','<i>5천만 원 이하의 벌금</i> 또는 <i>1년 이하의 징역</i>에<br>처해질 수 있습니다.')}`]],'37a','');
 
 /* P13 개통 후 해피콜 시작 (E44) */
@@ -334,7 +335,7 @@ H+=DLG(SPAN('45a','49a'),'개통 후 해피콜 · 개통번호','#0B3A63',['인�
  [0,'45a',0,`<span class="tg">인사</span>${L('45a','안녕하세요, 앤텔레콤입니다.')}${L('45b','<b>부정개통 방지</b>를 위해 <b>본인 사용 확인</b>차 연락드렸습니다.')}${L('45c','통화 괜찮으신지요?')}`],
  [1,'46a',0,`<span class="tg">Q1 · 본인 확인</span>${L('46a','<b>성함</b>과 <b>생년월일</b>이 어떻게 되십니까?')}`],
  [2,'47a',0,`<span class="tg">Q2 · 개통 확인</span>${L('47a','고객님께서 앤텔레콤 개통 신청을 해주셨고,')}${L('47b','<b>오늘 개통이 완료</b>되었습니다. 맞으신가요?')}`],
- [3,'48a',0,`<div style="font-size:28px;line-height:1.55"><span class="tg" style="background:#E0484E">필수 고지</span>${L('48a','최근 개통된 번호를 현금을 받고 타인에게 판매하는 행위가')}${L('48b','발생하고 있어 필수 주의사항을 안내해 드립니다.')}${L('48c','앤텔레콤은 <b>본인 실사용 용도</b>로만 개통 가능하며,')}${L('48d','타인에게 판매하는 행위는 명백한 <i>범죄행위</i>로')}${L('48e','명의자에게 금전적 피해가 발생할 수 있습니다.')}${L('48f','또한 모든 <b>법적 책임</b>은 명의자 본인에게 있습니다.')}</div>`]],'45a','');
+ [3,'48a',0,`<div style="font-size:35px;line-height:1.55"><span class="tg" style="background:#E0484E">필수 고지</span>${L('48a','최근 개통된 번호를 현금을 받고 타인에게 판매하는 행위가')}${L('48b','발생하고 있어 필수 주의사항을 안내해 드립니다.')}${L('48c','앤텔레콤은 <b>본인 실사용 용도</b>로만 개통 가능하며,')}${L('48d','타인에게 판매하는 행위는 명백한 <i>범죄행위</i>로')}${L('48e','명의자에게 금전적 피해가 발생할 수 있습니다.')}${L('48f','또한 모든 <b>법적 책임</b>은 명의자 본인에게 있습니다.')}</div>`]],'45a','');
 
 /* P15 통화 불가·부정개통 → 즉시 영업지원팀(강조) 정지·해지 요청 (E49) */
 H+=`<section class="scene" ${SPAN('49a','50a')}><div class="zoom">
