@@ -105,7 +105,7 @@ const BX=(w,h,inner,attr='',st='')=>`<div class="stp" style="position:relative;w
 const T=(txt,fs=30,col='#0B2D4B',attr='')=>`<div style="font-size:${fs}px;font-weight:800;color:${col};white-space:nowrap;line-height:1.25" ${attr}>${txt}</div>`;
 const SUB=(txt,attr='')=>`<div style="font-size:24px;font-weight:600;color:#6A7C8C;white-space:nowrap" ${attr}>${txt}</div>`;
 const FP=(txt,bg,t,o={})=>`<span class="fp" style="background:${bg};height:${o.h||58}px;font-size:${o.fs||29}px;${o.ns?'box-shadow:none;':''}" ${t!=null?`data-in="${t}" data-a="pop"`:''}>${o.ic?icon(o.ic,o.fs||29,'#fff',2.4):''}${txt}</span>`;
-const IMP=(y,h,head,inner,t,navy)=>B(190,y,`<div class="imp${navy?' navy':''}" style="width:1540px;height:${h}px"><div class="imp-hd">${icon(navy?'checkcircle':'alert',36,'#fff',2.4)}${head}</div>
+const IMP=(y,h,head,inner,t,navy,ic)=>B(190,y,`<div class="imp${navy?' navy':''}" style="width:1540px;height:${h}px"><div class="imp-hd">${icon(ic||(navy?'checkcircle':'alert'),36,'#fff',2.4)}${head}</div>
  <div class="B" style="left:0;top:78px;width:1530px;height:${h-88}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">${inner}</div></div>`,`data-in="${t}" data-a="pop"`);
 const ROWF=(html)=>`<div style="display:flex;align-items:center;justify-content:center">${html}</div>`;
 let H='';
@@ -221,7 +221,7 @@ ${NC(310,S('67a'),1,'users','#0B3A63')}${NC(770,S('67a')+0.5,2,'call','#1268B0')
 H+=`<section class="scene" ${SPAN('68a','69a')}><div class="zoom">
 ${IMP(190,600,'중요 · 핵심 주의사항 1',`
  ${ROWF(`${BX(380,280,`${tile('phonelock','#1268B0',96)}${T('N스마트',34)}${SUB('간편인증·안면인증을 진행하더라도')}`,`data-in="${S('68a')}" data-a="pop"`)}${AR('#1268B0',S('68b')-0.3)}${BX(420,280,`<div style="display:flex;gap:20px;align-items:flex-end">${person({w:84,body:'#0B3A63'})}${person({w:84,body:'#50A8E0'})}</div>${T("'대면 개통'",36,'#0B3A63')}${FP('반드시','#E0484E',W('68b','반드시'),{h:46,fs:25,ns:1})}`,`data-in="${S('68b')}" data-a="pop"`,'border:3px solid #1268B0')}`)}
- <div style="display:flex;align-items:center;gap:18px" data-in="${S('68c')}" data-a="pop"><span class="cond" style="height:66px;font-size:32px">${icon('ban',32,'#C8333A',2.4)}인증만으로 개통</span>${FP('절대로 해서는 안됩니다','#E0484E',null,{h:66,fs:32})}</div>`,S('68a'))}
+ <div style="display:flex;align-items:center;gap:18px" data-in="${S('68c')}" data-a="pop"><span class="cond" style="height:66px;font-size:32px">${icon('ban',32,'#C8333A',2.4)}인증만으로 개통</span>${FP('절대로 해서는 안됩니다','#E0484E',null,{h:66,fs:32})}</div>`,S('68a'),1,'alert')}
 </div></section>`;
 
 /* Q16a 핵심 2 — 해피콜·녹취 (E69 앞) */
