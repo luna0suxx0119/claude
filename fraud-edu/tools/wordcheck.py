@@ -1,7 +1,18 @@
 # 원고 단어 검사: (1) 자막을 이으면 엑셀 원문과 글자 하나까지 같은지 (2) 화면 문구의 단어가 모두 원고에 있는지
-# 사용: python3 tools/wordcheck.py out/part2_texts.json 시나리오.xlsx 11 25
+# 사용: python3 tools/wordcheck.py out/part2_texts.json 시나리오.xlsx 11 25   (xlsx 대신 source/scenario_2nd_cells.json 가능)
+# 파트별 행: Ⅰ 3 10 / Ⅱ 11 25 / Ⅲ 26 55 / Ⅳ 56 72
 import sys, json, re, openpyxl
-texts=json.load(open(sys.argv[1],encoding='utf-8')); wb=openpyxl.load_workbook(sys.argv[2]); ws=wb.worksheets[0]
+texts=json.load(open(sys.argv[1],encoding='utf-8'))
+if sys.argv[2].endswith('.json'):   # source/scenario_2nd_cells.json (엑셀을 JSON으로 옮긴 것)
+    _c=json.load(open(sys.argv[2],encoding='utf-8'))['cells']
+    class _V:
+        def __init__(s,v): s.value=v
+    class _WS:
+        def __getitem__(s,k): return _V(_c.get(k))
+        def iter_rows(s): return [[_V(v) for v in _c.values()]]
+    ws=_WS()
+else:
+    wb=openpyxl.load_workbook(sys.argv[2]); ws=wb.worksheets[0]
 r0,r1=int(sys.argv[3]),int(sys.argv[4])
 import os
 OV=json.load(open(os.path.join(os.path.dirname(__file__),'script_overrides.json'),encoding='utf-8'))['cells']
