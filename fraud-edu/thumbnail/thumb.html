@@ -48,7 +48,7 @@ const D={
    <circle cx="166" cy="34" r="30" fill="#fff"/><path d="M151 35l10 10 20-21" fill="none" stroke="#0761B1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 }[p];
 document.getElementById('tag').textContent=D.tag;
-document.getElementById('parts').innerHTML=D.parts.map(([n,t])=>`<div><b>${n}.</b>${t}</div>`).join('');
+document.getElementById('parts').innerHTML=D.parts.map(([n,t])=>`<div>${t}</div>`).join('');
 document.getElementById('icon').innerHTML=D.icon;
 </script>
 </body></html>
