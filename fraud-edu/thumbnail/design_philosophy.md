@@ -1,0 +1,13 @@
+# Calm Assurance (고요한 확신)
+
+**Philosophy.** Trust is not shouted; it is arranged. A surface earns belief through what it refuses to do: no clutter, no alarm, no decoration standing in for meaning. The image should feel like a well-kept promise. The viewer does not have to read much to feel that order has been restored, because each mark sits exactly where the eye expects it. Every placement is meticulously crafted until the whole reads as inevitable.
+
+**Space and light.** The field is a single sweep of cool atmosphere. Pale light rises from one corner and deepens toward the other, crossed by a few long, translucent bands. The bands are gentle diagonals that suggest motion without restlessness, like daylight moving across glass. Negative space is the main material, not leftover area. It is balanced with painstaking attention so the composition breathes evenly at any size, from a wall to a fingernail.
+
+**Color.** The palette is disciplined to one family of blues, from the faintest sky tint to a deep, almost ink navy. That navy carries all of the weight and authority. A single brighter blue serves as an accent, and warmth appears only where an identity mark brings its own color. Contrast is calibrated, never accidental: the darkest tone is used sparingly so that it reads as a decision. This is the product of deep expertise in restraint, where removing a hue is as deliberate as adding one.
+
+**Form and symbol.** Symbols are distilled to their most stable geometry: a shield, a handset, a check. Each is drawn as a solid object with a soft internal gradient and one quiet inner contour, set slightly forward from the field by a low, diffuse shadow. A symbol is never illustrated twice or explained. It is a seal, not a picture. Its edges, radii and stroke weights are tuned by master-level execution until the symbol feels carved rather than drawn.
+
+**Type and hierarchy.** Letterforms are heavy where they must be read at a glance and whisper-quiet everywhere else. One dominant statement holds the composition, a small index marker names its place in a sequence, and a thin rule separates the statement from its footnote. Nothing competes. Text is treated as architecture: aligned to a strict margin, spaced so that every line lands on the same invisible grid, and kept clear of every edge.
+
+**Craft.** The finished piece should look like the result of countless refinements. Its alignments are checked to the pixel, its colors are sampled and resampled, and each element survives only because it earned its place. Viewed tiny, it is instantly legible. Viewed large, it rewards attention with precise edges and quiet depth. Calm Assurance is the aesthetic of people who are certain, and so do not need to raise their voice.

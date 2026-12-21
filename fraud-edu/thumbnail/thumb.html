@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Pretendard';font-weight:600;src:url(../src/assets/fonts/Pretendard-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;src:url(../src/assets/fonts/Pretendard-Bold.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;src:url(../src/assets/fonts/Pretendard-ExtraBold.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:300px;height:230px;overflow:hidden}
+body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased}
+.c{position:relative;width:300px;height:230px;overflow:hidden;
+  background:linear-gradient(152deg,#F7F9FC 0%,#E9F1F9 34%,#C9DDF0 66%,#8DB8DE 100%)}
+/* 표지와 같은 긴 사선 빛 띠 */
+.band{position:absolute;left:-60px;width:440px;transform:rotate(-14deg);transform-origin:0 0;pointer-events:none}
+.b1{top:118px;height:70px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0))}
+.b2{top:196px;height:90px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.b3{top:52px;height:46px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0))}
+.logo{position:absolute;left:20px;top:18px;height:31px}
+.tag{position:absolute;right:20px;top:20px;height:26px;padding:0 11px;border-radius:13px;background:#043664;color:#fff;
+  font-weight:800;font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:center;box-shadow:0 3px 8px rgba(4,54,100,.22)}
+.title{position:absolute;left:20px;top:65px;color:#043664;font-weight:800;font-size:30px;line-height:36px;letter-spacing:-.035em}
+.rule{position:absolute;left:21px;top:151px;width:24px;height:3px;border-radius:2px;background:#0761B1}
+.parts{position:absolute;left:20px;top:170px;font-size:12px;line-height:21px;font-weight:700;color:#24486C;letter-spacing:-.02em}
+.parts b{color:#0761B1;font-weight:800;margin-right:4px}
+.icon{position:absolute;right:20px;bottom:20px;filter:drop-shadow(0 6px 9px rgba(4,54,100,.24))}
+</style></head>
+<body><div class="c" id="c">
+<div class="band b3"></div><div class="band b1"></div><div class="band b2"></div>
+<img class="logo" src="../src/assets/logo_ntelecom.png" alt="">
+<div class="tag" id="tag"></div>
+<div class="title">부정가입(개통)<br>방지 교육</div>
+<div class="rule"></div>
+<div class="parts" id="parts"></div>
+<div class="icon" id="icon"></div>
+</div>
+<script>
+const p=new URLSearchParams(location.search).get('p')||'1';
+const D={
+ '1':{tag:'1부',parts:[['Ⅰ','도입'],['Ⅱ','개통 기본 원칙']],
+  icon:`<svg width="70" height="80" viewBox="0 0 200 228"><defs><linearGradient id="g" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#2E86D0"/><stop offset="1" stop-color="#0B4A86"/></linearGradient></defs>
+   <path d="M100 4 190 34v70c0 60-40 102-90 120C50 206 10 164 10 104V34z" fill="url(#g)"/>
+   <path d="M100 21 174 46v58c0 50-32 86-74 102-42-16-74-52-74-102V46z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/>
+   <path d="M60 114l28 28 54-58" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
+ '2':{tag:'2부',parts:[['Ⅲ','개통 필수 준수사항'],['Ⅳ','제재 및 정리']],
+  icon:`<svg width="78" height="78" viewBox="0 0 200 200"><defs><linearGradient id="g" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#2E86D0"/><stop offset="1" stop-color="#0B4A86"/></linearGradient></defs>
+   <rect x="8" y="16" width="176" height="176" rx="44" fill="url(#g)"/>
+   <rect x="22" y="30" width="148" height="148" rx="32" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/>
+   <g transform="translate(58 66) scale(4.1)" fill="#fff"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(-2 -2) scale(.92)"/></g>
+   <circle cx="166" cy="34" r="30" fill="#fff"/><path d="M151 35l10 10 20-21" fill="none" stroke="#0761B1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+}[p];
+document.getElementById('tag').textContent=D.tag;
+document.getElementById('parts').innerHTML=D.parts.map(([n,t])=>`<div><b>${n}.</b>${t}</div>`).join('');
+document.getElementById('icon').innerHTML=D.icon;
+</script>
+</body></html>
