@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(/home/user/claude/fraud-edu/src/assets/fonts/Pretendard-ExtraBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(/home/user/claude/fraud-edu/src/assets/fonts/Pretendard-Bold.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:300px;height:230px;overflow:hidden;font-family:P}
+#c{position:relative;width:300px;height:230px;overflow:hidden;background:#fbc837}
+.abs{position:absolute}
+.solo #c{background:transparent;width:auto;height:auto;overflow:visible}
+</style></head><body>
+<div id="c"></div>
+<script>
+const N='#2d3197', W='#ffffff', Y='#ffe14d', LY='#fbeba1';
+const q=new URLSearchParams(location.search); const p=q.get('p')||'1'; const solo=q.get('solo');
+// halftone pattern defs (ids unique per svg)
+let uid=0;
+const ht=(bg,r=0.55,s=1.8)=>{const id='h'+(uid++);return {id,def:`<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${s}" height="${s}" fill="${bg}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="${N}"/></pattern>`}};
+const SW=1.3; // outline width in display px
+const ILL={
+ phone:(w=70,h=124,screen='shield')=>{const a=ht(Y),b=ht(LY,0.45,1.6);return `<svg width="${w}" height="${h}" viewBox="0 0 70 124" overflow="visible"><defs>${a.def}${b.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="66.5" y="30" width="3" height="14" rx="1.5" fill="${N}"/>
+   <rect x="2" y="2" width="64" height="120" rx="11" fill="url(#${a.id})"/>
+   <rect x="7" y="9" width="54" height="104" rx="6" fill="${W}"/>
+   <rect x="27" y="12" width="14" height="4" rx="2" fill="${N}" stroke="none"/>
+   ${screen==='shield'?`
+   <path d="M34 30 L50 36 V50 C50 61 43 67 34 71 C25 67 18 61 18 50 V36 Z" fill="${Y}"/>
+   <path d="M27 50 L32 55 L42 44" fill="none" stroke-width="2.6"/>
+   <rect x="16" y="82" width="36" height="4" rx="2" fill="${N}" stroke="none"/>
+   <rect x="16" y="90" width="26" height="3.4" rx="1.7" fill="url(#${b.id})" stroke="none"/>
+   <rect x="14" y="99" width="40" height="9" rx="4.5" fill="${N}" stroke="none"/>`:`
+   <rect x="22" y="44" width="24" height="22" rx="3" fill="${Y}"/>
+   <path d="M26 44 V37 A8 8 0 0 1 42 37 V44" fill="none" stroke-width="2.4"/>
+   <circle cx="34" cy="53" r="2.6" fill="${N}" stroke="none"/><rect x="33" y="54" width="2" height="6" rx="1" fill="${N}" stroke="none"/>
+   <rect x="16" y="78" width="36" height="4" rx="2" fill="${N}" stroke="none"/>
+   <rect x="16" y="86" width="26" height="3.4" rx="1.7" fill="url(#${b.id})" stroke="none"/>
+   <rect x="14" y="99" width="40" height="9" rx="4.5" fill="${N}" stroke="none"/>`}
+  </g></svg>`},
+ idcard:(w=112,h=72)=>{const a=ht(Y),b=ht(W,0.5,1.7);return `<svg width="${w}" height="${h}" viewBox="0 0 112 72" overflow="visible"><defs>${a.def}${b.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="2" y="2" width="108" height="68" rx="7" fill="${W}"/>
+   <path d="M2 18 V9 A7 7 0 0 1 9 2 H103 A7 7 0 0 1 110 9 V18 Z" fill="url(#${a.id})"/>
+   <rect x="10" y="25" width="28" height="35" rx="3" fill="${Y}"/>
+   <circle cx="24" cy="38" r="6" fill="${W}"/>
+   <path d="M13 58 C14 49 34 49 35 58" fill="${W}"/>
+   <rect x="46" y="27" width="42" height="5" rx="2.5" fill="${N}" stroke="none"/>
+   <rect x="46" y="37" width="54" height="4" rx="2" fill="url(#${b.id})" stroke="none"/>
+   <rect x="46" y="45" width="46" height="4" rx="2" fill="url(#${b.id})" stroke="none"/>
+   <circle cx="94" cy="56" r="8" fill="none" stroke-width="1.1" stroke-dasharray="2 1.6"/>
+   <circle cx="94" cy="56" r="4.6" fill="${Y}" stroke-width="1"/>
+  </g></svg>`},
+ magnifier:(w=72,h=72)=>{const a=ht(Y),b=ht(LY,0.45,1.6);return `<svg width="${w}" height="${h}" viewBox="0 0 72 72" overflow="visible"><defs>${a.def}${b.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="40" y="44" width="11" height="30" rx="5" transform="rotate(-45 45.5 59)" fill="url(#${a.id})"/>
+   <circle cx="30" cy="30" r="25" fill="${N}"/>
+   <circle cx="30" cy="30" r="19" fill="${W}"/>
+   <path d="M18 26 A13 13 0 0 1 28 16" fill="none" stroke-width="2.4"/>
+   <circle cx="33" cy="34" r="7" fill="url(#${b.id})" stroke="none"/>
+  </g></svg>`},
+ sim:(w=34,h=42)=>{const a=ht(Y);return `<svg width="${w}" height="${h}" viewBox="0 0 34 42" overflow="visible"><defs>${a.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round">
+   <path d="M2 2 H24 L32 10 V40 H2 Z" fill="url(#${a.id})"/>
+   <rect x="8" y="16" width="18" height="16" rx="2.5" fill="${W}"/>
+   <path d="M8 21.5 H26 M8 26.5 H26 M17 16 V32" fill="none" stroke-width="1"/>
+  </g></svg>`},
+ clipboard:(w=84,h=110)=>{const a=ht(Y),b=ht(W,0.5,1.7);return `<svg width="${w}" height="${h}" viewBox="0 0 84 110" overflow="visible"><defs>${a.def}${b.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="2" y="8" width="80" height="100" rx="7" fill="url(#${a.id})"/>
+   <rect x="9" y="16" width="66" height="86" rx="3" fill="${W}"/>
+   <rect x="28" y="2" width="28" height="14" rx="4" fill="${Y}"/>
+   ${[30,52,74].map(y=>`<rect x="16" y="${y}" width="12" height="12" rx="2.5" fill="${Y}"/>
+    <path d="M18.5 ${y+6} L21.5 ${y+9} L27 ${y+2}" fill="none" stroke-width="2"/>
+    <rect x="34" y="${y+1.5}" width="32" height="4" rx="2" fill="${N}" stroke="none"/>
+    <rect x="34" y="${y+8}" width="22" height="3.4" rx="1.7" fill="url(#${b.id})" stroke="none"/>`).join('')}
+  </g></svg>`},
+ warning:(w=74,h=66)=>{const a=ht(Y);return `<svg width="${w}" height="${h}" viewBox="0 0 74 66" overflow="visible"><defs>${a.def}</defs>
+  <g stroke="${N}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M37 2 L72 63 H2 Z" fill="url(#${a.id})" stroke-width="1.6"/>
+   <path d="M37 15 L61 57 H13 Z" fill="${W}"/>
+   <rect x="34" y="27" width="6" height="18" rx="3" fill="${N}" stroke="none"/>
+   <circle cx="37" cy="51" r="3.3" fill="${N}" stroke="none"/>
+  </g></svg>`},
+};
+// layout: [name, left, top, w, h, rot, args]
+const SETS={
+ '1':[['phone',214,-16,70,124,-22,['shield']],['idcard',176,134,112,72,9],['magnifier',-14,160,72,72,12],['sim',118,176,34,42,-14]],
+ '2':[['clipboard',212,-10,84,110,16],['warning',196,142,74,66,-8],['phone',-12,138,62,110,24,['lock']],['sim',120,178,34,42,12]],
+};
+const c=document.getElementById('c');
+if(solo){ // render one illustration, unrotated, transparent
+  document.body.classList.add('solo');
+  const [name,...args]=solo.split(',');
+  c.innerHTML=`<div id="solo" style="display:inline-block;padding:2px">${ILL[name](...args.map(Number).filter(x=>!isNaN(x)), ...(args.filter(a=>isNaN(+a))))}</div>`;
+} else {
+  const items=SETS[p].map(([n,l,t,w,h,r,a=[]])=>`<div class="abs" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)">${ILL[n](w,h,...a)}</div>`).join('');
+  c.innerHTML=`${items}
+  <svg class="abs" style="left:74px;top:126px" width="40" height="30" viewBox="0 0 40 30"><path d="M3 8 C6 2 12 2 11 8 C10 14 4 13 6 8 C8 2 16 3 16 9 C16 15 10 14 12 9 C14 3 22 4 22 10 C22 16 16 15 18 10 C20 5 28 7 30 13 L33 20 M33 20 L28 18 M33 20 L35 15" fill="none" stroke="${N}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs" style="left:17px;top:28px;color:#fff;font-weight:800;font-size:10.5px">앤텔레콤 교육</div>
+  <div class="abs" style="left:16px;top:43px;color:${N};font-weight:800;font-size:31px;line-height:1.16;letter-spacing:-.04em">부정가입(개통)<br>방지 교육</div>
+  <div class="abs" style="left:17px;top:124px;background:${LY};color:${N};font-weight:800;font-size:13px;line-height:1;padding:5px 13px 4px;border-radius:99px">${p}부</div>`;
+}
+</script></body></html>
